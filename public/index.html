@@ -326,6 +326,8 @@ body.dragging-section{user-select:none;cursor:grabbing}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;position:sticky;top:0;z-index:5;--bg:var(--ibg);--fg:var(--ifg);--mut:var(--imut);--line:var(--iline);background:var(--ibg);color:var(--ifg);border-bottom:1px solid var(--iline)}
 .top .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}.top .brand small{font-weight:500;font-size:13px;color:var(--mut);letter-spacing:0}
 .top .brand-logo{box-sizing:border-box;display:block;width:204px;height:34px;object-fit:contain;padding:0;border-radius:8px;background:transparent}
+.top .info-home{padding:0;border:0;background:transparent;color:inherit;text-align:left}
+.top .info-home:hover{opacity:.82}
 #auth{display:flex;align-items:center;gap:8px}.account-control{position:relative}.account-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid transparent;border-radius:999px;background:transparent;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}.account-trigger:hover,.account-trigger[aria-expanded=true]{background:rgba(127,127,127,.16)}.account-trigger:focus-visible{outline:2px solid currentColor;outline-offset:2px}.av{width:30px;height:30px;border-radius:50%;background:var(--ifg);color:var(--ibg);display:grid;place-items:center;font-weight:600;font-size:13px}.un{font-weight:600;font-size:14px}.account-chevron{width:14px;height:14px;transition:transform .15s}.account-trigger[aria-expanded=true] .account-chevron{transform:rotate(180deg)}.account-menu{position:absolute;top:calc(100% + 9px);right:0;z-index:10;width:260px;padding:7px;border:1px solid var(--iline);border-radius:14px;background:var(--ibg);color:var(--ifg);box-shadow:0 14px 40px rgba(0,0,0,.22)}.account-menu[hidden]{display:none}.account-summary{padding:11px 12px 13px}.account-summary strong,.account-summary span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-summary strong{font-size:14px}.account-summary span{margin-top:2px;color:var(--imut);font-size:12px}.account-divider{height:1px;margin:0 5px 5px;background:var(--iline)}.account-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;font:inherit;font-size:14px;cursor:pointer}.account-menu button:hover,.account-menu button:focus-visible{outline:0;background:rgba(127,127,127,.18)}.account-menu button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.account-menu [data-au="delete-start"]{color:#b42318}
 @media(max-width:560px){.un,.top .brand small{display:none}.top .brand-logo{width:min(180px,40vw)}}
 #au{position:fixed;inset:0;background:rgba(12,14,18,.62);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20;opacity:0;transition:opacity .2s}#au.on{display:flex;opacity:1}#au a{color:var(--fg);font-weight:600}
@@ -635,7 +637,7 @@ select option::checkmark{display:none}
 </main>
 
 <section id="docs" aria-label="Command bar guide">
-  <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="Webelo"></div><div><button class="btn ghost" id="docsBack">Back to projects</button></div></header>
+  <header class="top"><button class="brand info-home" type="button" data-info-home aria-label="Webelo home — return to projects" title="Return to projects"><img class="brand-logo" src="logo.svg" alt=""></button></header>
   <article class="dg">
 <h1>Webelo Command Bar Guide</h1>
 <p class="dg-lead">How to build, restyle and rebuild a whole site by pasting a script into the command bar, using the AURA script as the worked example.</p>
@@ -1078,7 +1080,7 @@ qs('h1')  qsa('p')  print(x)  cls()  undo()  redo()  help()
 </section>
 
 <section id="terms" aria-label="Terms of Service">
-  <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="Webelo"></div><div><button class="btn ghost" id="termsBack">Back to projects</button></div></header>
+  <header class="top"><button class="brand info-home" type="button" data-info-home aria-label="Webelo home — return to projects" title="Return to projects"><img class="brand-logo" src="logo.svg" alt=""></button></header>
   <article class="dg">
     <h1>Terms of Service</h1>
     <p class="dg-lead">These Terms govern your access to and use of Webelo, including its website-building, project-storage, export, analytics, and publishing features.</p>
@@ -2667,8 +2669,7 @@ function infoPageShow(id,on){
  scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const link=e.target.closest('[data-nav="docs"],[data-nav="terms"]');if(!link)return;const id=link.dataset.nav;infoPageShow(id,true);try{history.replaceState(null,'',`#${id}`)}catch(x){}});
-$('docsBack').onclick=()=>infoPageShow('docs',false);
-$('termsBack').onclick=()=>infoPageShow('terms',false);
+document.addEventListener('click',e=>{const logo=e.target.closest('[data-info-home]');if(!logo)return;const page=logo.closest('#terms')?'terms':'docs';infoPageShow(page,false);const termsLink=$('auth').querySelector('[data-nav="terms"]');if(termsLink)termsLink.focus()});
 if(location.hash==='#terms')infoPageShow('terms',true);else if(location.hash==='#docs')infoPageShow('docs',true);
 
 /* ---------- Download site (ZIP export) ---------- */
