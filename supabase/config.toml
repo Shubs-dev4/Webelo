@@ -11,3 +11,12 @@ verify_jwt = true
 
 [functions.stripe-webhook]
 verify_jwt = false
+
+[functions.issue-digital-download]
+verify_jwt = false
+
+[functions.digital-download]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

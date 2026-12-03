@@ -326,7 +326,7 @@ body.dragging-section{user-select:none;cursor:grabbing}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;position:sticky;top:0;z-index:5;--bg:var(--ibg);--fg:var(--ifg);--mut:var(--imut);--line:var(--iline);background:var(--ibg);color:var(--ifg);border-bottom:1px solid var(--iline)}
 .top .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}.top .brand small{font-weight:500;font-size:13px;color:var(--mut);letter-spacing:0}
 .top .brand-logo{box-sizing:border-box;display:block;width:204px;height:34px;object-fit:contain;padding:0;border-radius:8px;background:transparent}
-#auth{display:flex;align-items:center;gap:8px}.account-control{position:relative}.account-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid transparent;border-radius:999px;background:transparent;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}.account-trigger:hover,.account-trigger[aria-expanded=true]{background:rgba(127,127,127,.16)}.account-trigger:focus-visible{outline:2px solid currentColor;outline-offset:2px}.av{width:30px;height:30px;border-radius:50%;background:var(--ifg);color:var(--ibg);display:grid;place-items:center;font-weight:600;font-size:13px}.un{font-weight:600;font-size:14px}.account-chevron{width:14px;height:14px;transition:transform .15s}.account-trigger[aria-expanded=true] .account-chevron{transform:rotate(180deg)}.account-menu{position:absolute;top:calc(100% + 9px);right:0;z-index:10;width:260px;padding:7px;border:1px solid var(--iline);border-radius:14px;background:var(--ibg);color:var(--ifg);box-shadow:0 14px 40px rgba(0,0,0,.22)}.account-menu[hidden]{display:none}.account-summary{padding:11px 12px 13px}.account-summary strong,.account-summary span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-summary strong{font-size:14px}.account-summary span{margin-top:2px;color:var(--imut);font-size:12px}.account-divider{height:1px;margin:0 5px 5px;background:var(--iline)}.account-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;font:inherit;font-size:14px;cursor:pointer}.account-menu button:hover,.account-menu button:focus-visible{outline:0;background:rgba(127,127,127,.18)}.account-menu button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#auth{display:flex;align-items:center;gap:8px}.account-control{position:relative}.account-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid transparent;border-radius:999px;background:transparent;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}.account-trigger:hover,.account-trigger[aria-expanded=true]{background:rgba(127,127,127,.16)}.account-trigger:focus-visible{outline:2px solid currentColor;outline-offset:2px}.av{width:30px;height:30px;border-radius:50%;background:var(--ifg);color:var(--ibg);display:grid;place-items:center;font-weight:600;font-size:13px}.un{font-weight:600;font-size:14px}.account-chevron{width:14px;height:14px;transition:transform .15s}.account-trigger[aria-expanded=true] .account-chevron{transform:rotate(180deg)}.account-menu{position:absolute;top:calc(100% + 9px);right:0;z-index:10;width:260px;padding:7px;border:1px solid var(--iline);border-radius:14px;background:var(--ibg);color:var(--ifg);box-shadow:0 14px 40px rgba(0,0,0,.22)}.account-menu[hidden]{display:none}.account-summary{padding:11px 12px 13px}.account-summary strong,.account-summary span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-summary strong{font-size:14px}.account-summary span{margin-top:2px;color:var(--imut);font-size:12px}.account-divider{height:1px;margin:0 5px 5px;background:var(--iline)}.account-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;font:inherit;font-size:14px;cursor:pointer}.account-menu button:hover,.account-menu button:focus-visible{outline:0;background:rgba(127,127,127,.18)}.account-menu button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.account-menu [data-au="delete-start"]{color:#b42318}
 @media(max-width:560px){.un,.top .brand small{display:none}.top .brand-logo{width:min(180px,40vw)}}
 #au{position:fixed;inset:0;background:rgba(12,14,18,.62);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20;opacity:0;transition:opacity .2s}#au.on{display:flex;opacity:1}#au a{color:var(--fg);font-weight:600}
 #upgrade{background:rgba(12,14,18,.62);backdrop-filter:blur(8px)}
@@ -363,6 +363,8 @@ body.dragging-section{user-select:none;cursor:grabbing}
 #au .auth-message.success{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--fg)}
 #au .auth-submit{width:100%;min-height:46px;margin-top:18px;border-radius:10px}
 #au .auth-submit:disabled{opacity:.65;cursor:wait}
+#au .auth-submit.danger{background:#b42318;color:#fff}
+#au .auth-cancel{width:100%;min-height:44px;margin-top:8px}
 #au .auth-switch{margin:20px 0 0!important;text-align:center;color:var(--mut);font-size:13px}
 #au .auth-switch a{text-underline-offset:3px}
 #au .auth-secure{display:flex;align-items:center;justify-content:center;gap:6px;margin:17px 0 0!important;color:var(--mut);font-size:11px}
@@ -1180,7 +1182,7 @@ const XCSS=String.raw`.kick{display:inline-block;font-size:13px;font-weight:600;
 document.head.appendChild(Object.assign(document.createElement('style'),{textContent:XCSS}));
 const MB='<button class="menubtn" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
 const prodItem=p=>`<div class="prod">${p.hideImage?'':`<div class="im"${p.img?` style="background-image:url(${ea(p.img)})"`:''}></div>`}<b>${ea(p.n)}</b><div class="pr"><span>${ea(p.price)}</span>${p.cmp?`<s>${ea(p.cmp)}</s>`:''}</div>${p.d?`<p class="pd">${ea(p.d)}</p>`:''}${p.stock!==''&&p.stock!=null&&+p.stock<=0?'<button class="add" disabled>Sold out</button>':'<button class="add">Add to cart</button>'}</div>`;
-const digitalItem=(p,includeDownload=false)=>`<div class="prod digital-prod"><b>${ea(p.n||'Untitled')}</b><div class="pr"><span>${p.free?'Free':ea(p.price||'$0.00')}</span></div>${p.d?`<p class="pd">${ea(p.d)}</p>`:''}${p.free?(includeDownload&&p.download?`<a class="digital-download" href="${ea(p.download)}" download="${ea(p.fileName||'download')}">Download free</a>`:'<button class="digital-download" type="button" disabled>'+(p.fileData?'Free download':'Upload a file to enable downloads')+'</button>'):'<button class="add">Add to cart</button>'}</div>`;
+const digitalItem=(p,includeDownload=false)=>`<div class="prod digital-prod"><b>${ea(p.n||'Untitled')}</b><div class="pr"><span>${p.free?'Free':ea(p.price||'$0.00')}</span></div>${p.d?`<p class="pd">${ea(p.d)}</p>`:''}${p.free?(includeDownload&&p.download?`<a class="digital-download" href="${ea(p.download)}" download="${ea(p.fileName||'download')}">Download free</a>`:'<button class="digital-download" type="button" disabled>'+(p.fileData||p.storagePath?'Free download':'Upload a file to enable downloads')+'</button>'):'<button class="add">Add to cart</button>'}</div>`;
 const S={
  header:{n:'Header',h:o=>`<header class="s hdr${o.v==='center'?' ctr':''}">${MB}<b contenteditable>${o.br||'Brand'}</b><nav>${(o.nav||['Home','About','Contact']).map(E).join('')}${o.cart?'<button class="cartlink" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><i class="cn">0</i></button>':''}</nav></header>`},
  hero:{n:'Hero',h:o=>hero('',o)},
@@ -1267,8 +1269,10 @@ const TOS=[['1. Acceptance of terms','By using this website you agree to these t
 const PRV=[['1. Information we collect','We collect what you give us, such as your name, email and order details, plus basic usage data.'],['2. How we use it','We use your information to run the site, process orders, answer questions and improve our service.'],['3. Sharing','We do not sell your personal information. We share it only with services that help us operate, or when the law requires.'],['4. Cookies','This site may use cookies to remember your preferences and understand how the site is used.'],['5. Your choices','You can ask to see, correct or delete your information at any time by contacting us.'],['6. Contact us','Questions about privacy? Reach out using the contact details on this site.']];
 const PG=[{id:'tos',n:'Terms of Service',s:[['legal',{t:'Terms of Service',i:TOS}]]},{id:'prv',n:'Privacy Policy',s:[['legal',{t:'Privacy Policy',i:PRV}]]},{id:'abt',n:'About',s:[['text',{t:'About us',p:'Tell your story here.'}],'team']},{id:'cnt',n:'Contact',s:['contact']},{id:'new',n:'New page',s:[['text',{t:'New page',p:'Click any text to edit it, or add sections from the Sections tab.'}]]}];
 function applyTheme(i){cur.theme=i;const t=TH[i];for(const k in t)if(k!=='n')cv.style.setProperty('--'+k,t[k]);applyStyle();if($('pn'))panel();scheduleProjectSave()}
-let projects=[],cur=null,$=id=>document.getElementById(id),user=null,authClient=null,currentUserId='',planStatus='unknown',planLoading=false,planError='';
+let projects=[],cur=null,$=id=>document.getElementById(id),user=null,authClient=null,currentUserId='',planStatus='unknown',planLoading=false,planError='',passwordRecoveryMode=false,accountDeletionInProgress=false;
 let projectLoadState='loading',saveTimer=0,saveQueue=Promise.resolve(),projectLoadId=0;
+let projectAnalyticsSites=new Map(),analyticsSetupError='';
+const ANALYTICS_SETUP_MESSAGE='Could not connect analytics for this project. Check that the project analytics migration is applied, then retry.';
 const setSaveStatus=(text,state='')=>{const el=$('saveStatus');el.textContent=text;el.dataset.state=state};
 const cv=$('cv');
 const projectHistories=new WeakMap();
@@ -1548,18 +1552,39 @@ async function loadProjects(ownerId,loadId){
   const{data,error}=await authClient.from('projects').select('id,name,data,updated_at').eq('owner',ownerId).order('updated_at',{ascending:false});
   if(error)throw error;
   if(loadId!==projectLoadId||ownerId!==currentUserId)return;
-  projects=(data||[]).filter(row=>row.data&&typeof row.data==='object').map(row=>{
+  const loadedProjects=(data||[]).filter(row=>row.data&&typeof row.data==='object').map(row=>{
    const dataName=typeof row.data.name==='string'?row.data.name.trim():'',recordName=typeof row.name==='string'?row.name.trim():'';
    const name=dataName&&dataName!=='Untitled project'?dataName:recordName||dataName||'Untitled project';
    const project={...row.data,id:row.id,name,updated_at:row.updated_at||row.data.updated_at||null};
    return project;
   });
+  let analyticsSites=new Map(),setupError='';
+  try{analyticsSites=await ensureProjectAnalyticsSites(loadedProjects)}
+  catch(error){if(loadId!==projectLoadId)return;console.error('Could not set up project-specific analytics:',error);setupError=ANALYTICS_SETUP_MESSAGE}
+  if(loadId!==projectLoadId||ownerId!==currentUserId)return;
+  projects=loadedProjects;projectAnalyticsSites=analyticsSites;analyticsSetupError=setupError;
   projectLoadState='ready';planLoading=true;renderHome(true);await refreshPlan(ownerId,loadId);if(loadId!==projectLoadId||ownerId!==currentUserId)return;restoreProjectRoute();
  }catch(error){
   if(loadId!==projectLoadId)return;
   console.error('Could not load saved projects from Supabase:',error);
-  projects=[];projectLoadState='error';planLoading=false;planStatus='unknown';renderHome();
+  projects=[];projectAnalyticsSites=new Map();analyticsSetupError='';projectLoadState='error';planLoading=false;planStatus='unknown';renderHome();
  }
+}
+async function ensureProjectAnalyticsSites(projectList){
+ const ids=[...new Set(projectList.map(project=>project.id).filter(Boolean))];
+ if(!ids.length)return new Map();
+ const{data,error}=await authClient.from('sites').select('id,project_id,site_key').in('project_id',ids);
+ if(error)throw error;
+ const sites=new Map((data||[]).map(site=>[site.project_id,site]));
+ const missing=ids.filter(id=>!sites.has(id));
+ if(missing.length){
+  const{data:created,error:createError}=await authClient.from('sites').upsert(missing.map(project_id=>({project_id})),{onConflict:'project_id'}).select('id,project_id,site_key');
+  if(createError)throw createError;
+  (created||[]).forEach(site=>sites.set(site.project_id,site));
+ }
+ const unresolved=ids.filter(id=>!sites.has(id));
+ if(unresolved.length)throw new Error('Analytics sites were not returned for every project.');
+ return sites;
 }
 function scheduleProjectSave(){
  if(!user||!currentUserId||!cur?.id||!authClient)return;
@@ -1574,6 +1599,7 @@ async function saveProjectRecord(project,ownerId=currentUserId){
  saveQueue=saveQueue.catch(()=>{}).then(async()=>{
   if(!user||ownerId!==currentUserId||!projects.includes(project))return false;
   const updatedAt=new Date().toISOString(),data=JSON.parse(JSON.stringify(project));
+  if(Array.isArray(data.digitalProducts))data.digitalProducts.forEach(product=>{if(!product.free&&product.storagePath)delete product.fileData});
   data.updated_at=updatedAt;
   setSaveStatus('Saving…');
   const{error}=await authClient.from('projects').upsert({id:project.id,owner:ownerId,name:project.name,data,updated_at:updatedAt},{onConflict:'id'});
@@ -1601,7 +1627,10 @@ async function createSavedProject(project){
   const updatedAt=new Date().toISOString(),savedProject={...project,updated_at:updatedAt};
   const{data,error}=await authClient.from('projects').insert({owner:currentUserId,name:project.name,data:savedProject,updated_at:updatedAt}).select('id,updated_at').single();
   if(error)throw error;
-  project.id=data.id;project.updated_at=data.updated_at||updatedAt;projects.unshift(project);projectLoadState='ready';setSaveStatus('Saved');renderHome();return true;
+  project.id=data.id;project.updated_at=data.updated_at||updatedAt;
+  try{const sites=await ensureProjectAnalyticsSites([project]);projectAnalyticsSites.set(project.id,sites.get(project.id));analyticsSetupError=''}
+  catch(siteError){console.error('Project was saved, but its analytics site could not be set up:',siteError);analyticsSetupError=ANALYTICS_SETUP_MESSAGE;toast('Project saved, but analytics could not be set up.')}
+  projects.unshift(project);projectLoadState='ready';setSaveStatus('Saved');renderHome();return true;
  }catch(error){
   if(String(error?.message||'').includes('free_plan_project_limit')){openUpgradeDialog();return false}
   projectError(error,'create');return false
@@ -2086,7 +2115,18 @@ $('pm').onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;cons
   $('pr').setAttribute('aria-labelledby','deleteProjectTitle');$('pr').setAttribute('aria-describedby','deleteProjectMessage');$('pr').classList.add('on');card.querySelector('[data-pm=cancel-delete]').focus();return
  }
  $('pm').hidden=true;
- if(k==='dup'){const c=JSON.parse(JSON.stringify(p));delete c.id;c.name=p.name+' copy';await createSavedProject(c)}
+ if(k==='dup'){
+  const c=JSON.parse(JSON.stringify(p));delete c.id;c.name=p.name+' copy';
+  try{
+   for(const product of c.digitalProducts||[]){
+    if(!product.storagePath)continue;
+    const{data,error}=await authClient.storage.from('digital-products').download(product.storagePath);
+    if(error||!data)throw error||new Error('A private digital file was not returned.');
+    product.fileData=await digitalBlobDataUrl(data);delete product.storagePath;
+   }
+  }catch(error){console.error('Could not copy private digital product files:',error);toast('Could not duplicate the project because a paid file could not be copied.');return}
+  await createSavedProject(c);
+ }
  else{pcur=p;$('pr').removeAttribute('aria-labelledby');$('pr').removeAttribute('aria-describedby');$('pr').setAttribute('aria-label','Project options');$('pr').firstElementChild.className='card';$('pr').firstElementChild.style.maxWidth='460px';$('pr').firstElementChild.innerHTML='<h2>Rename project</h2><input id="rnin" value="'+ea(p.name)+'" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit"><div class="ra"><button class="btn ghost" data-pm="done">Cancel</button><button class="btn" data-pm="rsave">Save</button></div>';$('pr').classList.add('on');$('rnin').focus();$('rnin').select()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pr').classList.contains('on')){deletingProject=null;$('pr').classList.remove('on')}});
 document.addEventListener('click',e=>{if(!e.target.closest('#pm,[data-pa=more]'))$('pm').hidden=true});
@@ -2165,7 +2205,7 @@ function digitalForm(){
  const item=pcur.digitalProducts[dsel],form=$('dpe');
  if(!item){form.innerHTML='<div class="pe0"><h3>No digital products yet</h3><p>Upload a file to offer it as a free download or digital product.</p><button class="btn" data-dm="add">+ Add digital product</button></div>';return}
  const size=item.fileSize?` · ${(item.fileSize/1024/1024).toFixed(2)} MB`:'';
- form.innerHTML=`<div class="f"><label>Digital file</label><p class="digital-note">Upload a file up to 8 MB. Free files are included in your exported site.</p><div class="digital-file-name">${item.fileName?ea(item.fileName)+size:'No file uploaded'}</div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" data-dm="file">${item.fileData?'Replace file':'Upload file'}</button>${item.fileData?'<button class="btn ghost" type="button" data-dm="remove-file">Remove file</button>':''}</div><input type="file" id="digitalFileInput" hidden></div>
+ form.innerHTML=`<div class="f"><label>Digital file</label><p class="digital-note">Upload a file up to 8 MB. Free files are included in your exported site; paid files are stored privately.</p><div class="digital-file-name">${item.fileName?ea(item.fileName)+size:'No file uploaded'}</div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" data-dm="file">${item.fileData||item.storagePath?'Replace file':'Upload file'}</button>${item.fileData||item.storagePath?'<button class="btn ghost" type="button" data-dm="remove-file">Remove file</button>':''}</div><input type="file" id="digitalFileInput" hidden></div>
  <div class="f"><label for="df-n">Title</label><input id="df-n" data-df="n" value="${ea(item.n||'')}" placeholder="e.g. Starter guide"></div>
  <div class="f"><label for="df-d">Description</label><textarea id="df-d" data-df="d" placeholder="Describe this digital product">${ea(item.d||'')}</textarea></div>
  <div class="f"><label for="df-price">Price</label><input id="df-price" data-df="price" value="${ea(item.price||'')}" placeholder="$0.00" ${item.free?'disabled':''}>${item.free?'<p class="digital-note">Free products are available for direct download.</p>':''}</div>
@@ -2177,7 +2217,7 @@ function digitalRender(){
  const panel=$('dbDigitalProducts');
  if(pcur!==dlast){dsel=0;dqs='';dlast=pcur}
  pcur.digitalProducts=pcur.digitalProducts||[];
- panel.innerHTML='<div class="pmh"><div><h2>Digital products</h2><p>Upload files, set prices, and offer free items as direct downloads.</p></div></div><div class="pmb"><aside class="pml"><div class="tb"><input id="dq" placeholder="Search digital products" aria-label="Search digital products" value="'+ea(dqs)+'"><button class="btn" type="button" data-dm="add">+ Add digital product</button></div><div class="pll" id="dll"></div></aside><section class="pme" id="dpe"></section></div><p class="digital-note" style="padding:0 22px 14px">Paid digital-file delivery is not enabled yet: checkout is currently a demo. Paid files are kept out of public site exports.</p>';
+ panel.innerHTML='<div class="pmh"><div><h2>Digital products</h2><p>Upload files, set prices, and offer free items as direct downloads.</p></div></div><div class="pmb"><aside class="pml"><div class="tb"><input id="dq" placeholder="Search digital products" aria-label="Search digital products" value="'+ea(dqs)+'"><button class="btn" type="button" data-dm="add">+ Add digital product</button></div><div class="pll" id="dll"></div></aside><section class="pme" id="dpe"></section></div><p class="digital-note" style="padding:0 22px 14px">Paid files are stored privately. Download emails will be enabled once verified checkout is connected.</p>';
  if(dsel>=pcur.digitalProducts.length)dsel=Math.max(0,pcur.digitalProducts.length-1);
  digitalList();digitalForm();
 }
@@ -2189,6 +2229,33 @@ function readDigitalFile(file,callback){
  reader.onerror=()=>{console.error('Could not read the selected digital product file:',reader.error);toast('Could not read the file. Please try another one.')};
  reader.readAsDataURL(file);
 }
+function digitalDataUrlBlob(data,fileType='application/octet-stream'){
+ const match=/^data:([^;,]+)?;base64,([\s\S]*)$/.exec(data||'');
+ if(!match)throw new Error('The saved digital file is not a valid data URL.');
+ const binary=atob(match[2].replace(/\s/g,'')),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new Blob([bytes],{type:match[1]||fileType});
+}
+function digitalBlobDataUrl(blob){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>typeof reader.result==='string'?resolve(reader.result):reject(new Error('Could not read the private digital file.'));
+  reader.onerror=()=>reject(reader.error||new Error('Could not read the private digital file.'));
+  reader.readAsDataURL(blob);
+ });
+}
+function safeDigitalFileName(name){
+ return String(name||'download').split(/[\\/]/).pop().replace(/[^\w.-]+/g,'-').replace(/^[.-]+|[.-]+$/g,'')||'download';
+}
+async function uploadPrivateDigitalFile(file,item,project=pcur,fileName=file.name,fileType=file.type){
+ if(!authClient||!currentUserId||!project?.id)throw new Error('Sign in and save the project before uploading paid files.');
+ item.id=item.id||uid();
+ const nonce=typeof crypto.randomUUID==='function'?crypto.randomUUID():uid()+Date.now().toString(36);
+ const path=currentUserId+'/'+project.id+'/'+item.id+'/'+nonce+'-'+safeDigitalFileName(fileName);
+ const{error}=await authClient.storage.from('digital-products').upload(path,file,{contentType:fileType||'application/octet-stream',upsert:false});
+ if(error)throw error;
+ item.storagePath=path;item.fileName=fileName;item.fileType=fileType||'application/octet-stream';item.fileSize=file.size;
+}
 const dbDigitalProducts=$('dbDigitalProducts');
 dbDigitalProducts.oninput=e=>{
  const target=e.target;
@@ -2197,13 +2264,40 @@ dbDigitalProducts.oninput=e=>{
  pcur.digitalProducts[dsel][target.dataset.df]=target.value;
  digitalList();fillDigitalProducts();scheduleProductSave();
 };
-dbDigitalProducts.addEventListener('change',e=>{
- const target=e.target,item=pcur.digitalProducts[dsel];
- if(target.id==='digitalFileInput')return readDigitalFile(target.files[0],(data,file)=>{
-  item.fileData=data;item.fileName=file.name;item.fileType=file.type;item.fileSize=file.size;
-  digitalRender();fillDigitalProducts();scheduleProductSave();
- });
- if(target.dataset.df==='free'){item.free=target.checked;digitalList();digitalForm();fillDigitalProducts();scheduleProductSave()}
+dbDigitalProducts.addEventListener('change',async e=>{
+ const target=e.target,project=pcur,item=project?.digitalProducts[dsel];
+ if(!item)return;
+ if(target.id==='digitalFileInput'){
+  const file=target.files[0];if(!file)return;
+  if(file.size>8*1024*1024){toast('Digital files must be 8 MB or smaller.');return}
+  if(item.free)return readDigitalFile(file,(data,selectedFile)=>{
+   item.fileData=data;delete item.storagePath;item.fileName=selectedFile.name;item.fileType=selectedFile.type;item.fileSize=selectedFile.size;
+   if(pcur===project)digitalRender();if(cur===project)fillDigitalProducts();scheduleProductSave(project);
+  });
+  try{
+   toast('Uploading paid file privately…');
+   await uploadPrivateDigitalFile(file,item,project,file.name,file.type);
+   delete item.fileData;
+   if(pcur===project)digitalRender();if(cur===project)fillDigitalProducts();scheduleProductSave(project);toast('Paid file stored privately.')
+  }catch(error){console.error('Could not upload the paid digital product file:',error);toast(error.message||'Could not upload the paid file.')}
+  return;
+ }
+ if(target.dataset.df==='free'){
+  try{
+   if(target.checked&&item.storagePath&&!item.fileData){
+    const{data,error}=await authClient.storage.from('digital-products').download(item.storagePath);
+    if(error)throw error;
+    if(!data)throw new Error('The private digital file is unavailable.');
+    item.fileData=await digitalBlobDataUrl(data);item.fileSize=item.fileSize||data.size;
+   }else if(!target.checked&&item.fileData&&!item.storagePath){
+    const blob=digitalDataUrlBlob(item.fileData,item.fileType);
+    await uploadPrivateDigitalFile(blob,item,project,item.fileName,item.fileType);
+   }
+   item.free=target.checked;
+   if(!item.free&&item.storagePath)delete item.fileData;
+   if(pcur===project){digitalList();digitalForm()}if(cur===project)fillDigitalProducts();scheduleProductSave(project);
+  }catch(error){target.checked=item.free;console.error('Could not change digital product delivery mode:',error);toast(error.message||'Could not change the download setting.')}
+ }
  else if(target.dataset.df==='st'){item.st=target.value;digitalList();fillDigitalProducts();scheduleProductSave()}
 });
 dbDigitalProducts.onclick=e=>{
@@ -2217,7 +2311,8 @@ dbDigitalProducts.onclick=e=>{
   ensureDigitalProductsSection(pcur);dsel=pcur.digitalProducts.length-1;dqs='';digitalRender();fillDigitalProducts();$('df-n').select();scheduleProductSave();
  }else if(action==='file')$('digitalFileInput').click();
  else if(action==='remove-file'){
-  delete item.fileData;delete item.fileName;delete item.fileType;delete item.fileSize;
+  // Previously purchased downloads may still reference this private object.
+  delete item.fileData;delete item.storagePath;delete item.fileName;delete item.fileType;delete item.fileSize;
   digitalRender();fillDigitalProducts();scheduleProductSave();
  }else if(action==='del'){
   if(!button.dataset.arm){button.dataset.arm=1;button.textContent='Click to confirm';return}
@@ -2225,20 +2320,25 @@ dbDigitalProducts.onclick=e=>{
  }
 };
 function authUser(u){const email=u.email||'';return{name:u.user_metadata?.full_name||u.user_metadata?.name||email.split('@')[0]||'Account',email}}
-function hdrRender(){$('auth').innerHTML='<button class="dlink" data-nav="docs">Docs</button>'+(user?`<div class="account-control"><button class="account-trigger" type="button" data-account-menu aria-label="Open account menu for ${ea(user.name)}" aria-haspopup="true" aria-controls="accountMenu" aria-expanded="false"><span class="av" aria-hidden="true">${ea(user.name.charAt(0).toUpperCase())}</span><span class="un">${ea(user.name)}</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="account-menu" id="accountMenu" hidden><div class="account-summary"><strong>${ea(user.name)}</strong><span>${ea(user.email)}</span></div><div class="account-divider"></div><button type="button" data-au="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 6l4 4-4 4m4-4H7"/></svg><span>Log out</span></button></div></div>`:'<button class="btn ghost" data-au="in">Log in</button><button class="btn" data-au="up">Sign up</button>')}
-function auOpen(m){const up=m==='up',card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg></div><p class="auth-eyebrow">${up?'Get started':'Your workspace'}</p><h2 id="authTitle">${up?'Create your account':'Welcome back'}</h2><p class="auth-intro">${up?'Create an account to start building and manage your projects.':'Sign in to continue to your projects.'}</p><div class="auth-fields">${up?'<div class="auth-field"><label for="a1">Full name</label><input id="a1" name="name" placeholder="Your name" autocomplete="name" required></div>':''}<div class="auth-field"><label for="a2">Email address</label><input id="a2" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div><div class="auth-field"><label for="a3">Password</label><input id="a3" name="password" type="password" placeholder="${up?'At least 6 characters':'Enter your password'}" autocomplete="${up?'new-password':'current-password'}" minlength="${up?6:1}" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="go">${up?'Create account':'Sign in'}</button><p class="auth-switch">${up?'Already have an account? <a href="#" data-au="in">Sign in</a>':'New to Webelo? <a href="#" data-au="up">Create an account</a>'}</p><p class="auth-secure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Secure sign-in powered by Supabase</p>`;$('au').classList.add('on');$(up?'a1':'a2').focus()}
+function hdrRender(){$('auth').innerHTML='<button class="dlink" data-nav="docs">Docs</button>'+(user?`<div class="account-control"><button class="account-trigger" type="button" data-account-menu aria-label="Open account menu for ${ea(user.name)}" aria-haspopup="true" aria-controls="accountMenu" aria-expanded="false"><span class="av" aria-hidden="true">${ea(user.name.charAt(0).toUpperCase())}</span><span class="un">${ea(user.name)}</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="account-menu" id="accountMenu" hidden><div class="account-summary"><strong>${ea(user.name)}</strong><span>${ea(user.email)}</span></div><div class="account-divider"></div><button type="button" data-au="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 6l4 4-4 4m4-4H7"/></svg><span>Log out</span></button><div class="account-divider"></div><button type="button" data-au="delete-start"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button></div></div>`:'<button class="btn ghost" data-au="in">Log in</button><button class="btn" data-au="up">Sign up</button>')}
+function auOpen(m){passwordRecoveryMode=false;const up=m==='up',card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg></div><p class="auth-eyebrow">${up?'Get started':'Your workspace'}</p><h2 id="authTitle">${up?'Create your account':'Welcome back'}</h2><p class="auth-intro">${up?'Create an account to start building and manage your projects.':'Sign in to continue to your projects.'}</p><div class="auth-fields">${up?'<div class="auth-field"><label for="a1">Full name</label><input id="a1" name="name" placeholder="Your name" autocomplete="name" required></div>':''}<div class="auth-field"><label for="a2">Email address</label><input id="a2" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div><div class="auth-field"><label for="a3">Password</label><input id="a3" name="password" type="password" placeholder="${up?'At least 6 characters':'Enter your password'}" autocomplete="${up?'new-password':'current-password'}" minlength="${up?6:1}" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="go">${up?'Create account':'Sign in'}</button><p class="auth-switch">${up?'Already have an account? <a href="#" data-au="in">Sign in</a>':'<a href="#" data-au="forgot">Forgot your password?</a><br>New to Webelo? <a href="#" data-au="up">Create an account</a>'}</p><p class="auth-secure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Secure sign-in powered by Supabase</p>`;$('au').classList.add('on');$(up?'a1':'a2').focus()}
+function auForgot(){const card=$('au').firstElementChild;passwordRecoveryMode=false;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10M12 7l5 5-5 5"/></svg></div><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Reset your password</h2><p class="auth-intro">Enter your email and we’ll send a secure password-reset link.</p><div class="auth-fields"><div class="auth-field"><label for="a2">Email address</label><input id="a2" type="email" placeholder="you@example.com" autocomplete="email" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="reset-request">Send reset link</button><p class="auth-switch"><a href="#" data-au="in">Back to sign in</a></p>`;$('au').classList.add('on');$('a2').focus()}
+function auResetSent(){const card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="verify-content"><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Check your inbox</h2><p class="verify-intro">If an account exists for that address, a password-reset link is on its way. Check your inbox and spam folder.</p><button class="btn auth-submit" type="button" data-au="in">Back to sign in</button></div>`}
+function auNewPassword(){passwordRecoveryMode=true;const card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Choose a new password</h2><p class="auth-intro">Use at least 6 characters for your new password.</p><div class="auth-fields"><div class="auth-field"><label for="a3">New password</label><input id="a3" type="password" autocomplete="new-password" minlength="6" required></div><div class="auth-field"><label for="a4">Confirm new password</label><input id="a4" type="password" autocomplete="new-password" minlength="6" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="password-update">Update password</button>`;$('au').classList.add('on');$('a3').focus()}
+function auDeleteConfirm(){const card=$('au').firstElementChild;passwordRecoveryMode=false;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V4h6v2m3 0-.9 14H6.9L6 6m4 4v6m4-6v6"/></svg></div><p class="auth-eyebrow">Account closure</p><h2 id="authTitle">Delete your account?</h2><p class="auth-intro">This permanently erases your projects, analytics, files, and account data, cancels Pro billing, and removes your published Netlify sites. This cannot be undone.</p><div class="auth-fields"><div class="auth-field"><label for="deletePassword">Confirm your password</label><input id="deletePassword" type="password" autocomplete="current-password" required></div><div class="auth-field"><label for="deletePhrase">Type DELETE to confirm</label><input id="deletePhrase" autocomplete="off" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit danger" type="button" data-au="delete-account">Delete account permanently</button><button class="btn ghost auth-cancel" type="button" data-au="x">Cancel</button>`;$('au').classList.add('on');$('deletePassword').focus()}
 function auVerify(email){const card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="verify-content"><div class="verify-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="4"/><path d="m7 12 13 10 13-10"/><path d="m27 28 3 3 6-7"/></svg></div><p class="auth-eyebrow">One last step</p><h2 id="authTitle">Check your inbox</h2><p class="verify-intro">We sent a confirmation link to the email address below. Open it to verify your account and finish signing up.</p><div class="verify-address">${ea(email)}</div><div class="verify-steps"><strong>What to do next</strong><ul><li>Open the email from Supabase and select <b>Confirm your email</b>.</li><li>Return here after confirmation; your account will be ready to sign in.</li><li>If it’s missing, check your spam or junk folder.</li></ul></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><div class="verify-actions"><button class="btn auth-submit" type="button" data-au="resend">Resend confirmation email</button><button class="btn ghost" type="button" data-au="edit">Use a different email</button></div><p class="auth-secure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Your password is never included in the confirmation email</p></div>`;card.dataset.verifyEmail=email}
 function authMessage(message,type='error'){const el=$('ae');if(!el)return;el.textContent=message;el.className='auth-message'+(type?' '+type:'')}
 async function applyAuthSession(session){
  const nextId=session?.user?.id||'';
  const accountChanged=currentUserId!==nextId;
  if(accountChanged){planStatus='unknown';planLoading=!!nextId;planError=''}
+ if(accountChanged){projectAnalyticsSites=new Map();analyticsSetupError=''}
  if(currentUserId&&currentUserId!==nextId&&cur){
   clearTimeout(saveTimer);cur=null;$('editor').classList.remove('on','view-enter','view-exit');$('db').classList.remove('on');$('home').style.display='';
  }
  currentUserId=nextId;user=session?.user?authUser(session.user):null;BACKEND.token=session?.access_token||'';hdrRender();
- if($('au').classList.contains('on')&&session)$('au').classList.remove('on');
- if(!currentUserId){projectLoadId++;projects=[];projectLoadState='ready';planStatus='unknown';planLoading=false;planError='';$('upgrade').classList.remove('on');setSaveStatus('');$('db').classList.remove('on');if(!$('docs').classList.contains('on'))$('home').style.display='';renderHome();if(projectRouteId()||dashboardRouteId())restoreProjectRoute();return}
+ if($('au').classList.contains('on')&&session&&!passwordRecoveryMode&&!accountDeletionInProgress)$('au').classList.remove('on');
+ if(!currentUserId){projectLoadId++;projects=[];projectAnalyticsSites=new Map();analyticsSetupError='';projectLoadState='ready';planStatus='unknown';planLoading=false;planError='';$('upgrade').classList.remove('on');setSaveStatus('');$('db').classList.remove('on');if(!$('docs').classList.contains('on'))$('home').style.display='';renderHome();if(projectRouteId()||dashboardRouteId())restoreProjectRoute();return}
  if(!accountChanged&&projectLoadState==='ready'){restoreProjectRoute();return}
  await loadProjects(currentUserId,++projectLoadId);
 }
@@ -2246,15 +2346,59 @@ function authInit(){
  if(!window.supabase?.createClient){console.error('Supabase Auth client failed to load from its CDN.');projectLoadState='error';renderHome();return}
  if(!BACKEND.anonKey){console.error('Supabase Auth is not configured: add the project publishable/anon key to BACKEND.anonKey.');projectLoadState='error';renderHome();return}
  authClient=window.supabase.createClient(BACKEND.supabaseUrl,BACKEND.anonKey);
- authClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>applyAuthSession(session),0)});
+ authClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='PASSWORD_RECOVERY')auNewPassword();applyAuthSession(session)},0)});
  authClient.auth.getSession().then(({data,error})=>{if(error)throw error;return applyAuthSession(data.session)}).catch(error=>{console.error('Could not restore Supabase Auth session:',error);projectLoadState='error';renderHome();toast('Could not restore your sign-in session')});
 }
-document.addEventListener('click',async e=>{if(e.target.id==='au')return $('au').classList.remove('on');const menuTrigger=e.target.closest('[data-account-menu]');if(menuTrigger){const open=menuTrigger.getAttribute('aria-expanded')!=='true';menuTrigger.setAttribute('aria-expanded',String(open));$('accountMenu').hidden=!open;return}const accountMenu=$('accountMenu');if(accountMenu&&!accountMenu.hidden&&!e.target.closest('.account-control')){accountMenu.hidden=true;$('auth').querySelector('[data-account-menu]')?.setAttribute('aria-expanded','false')}const t=e.target.closest('[data-au]');if(!t)return;e.preventDefault();const k=t.dataset.au;
+document.addEventListener('click',async e=>{
+ if(e.target.id==='au'){if(!accountDeletionInProgress)$('au').classList.remove('on');return}
+ const menuTrigger=e.target.closest('[data-account-menu]');
+ if(menuTrigger){const open=menuTrigger.getAttribute('aria-expanded')!=='true';menuTrigger.setAttribute('aria-expanded',String(open));$('accountMenu').hidden=!open;return}
+ const accountMenu=$('accountMenu');
+ if(accountMenu&&!accountMenu.hidden&&!e.target.closest('.account-control')){$('accountMenu').hidden=true;$('auth').querySelector('[data-account-menu]')?.setAttribute('aria-expanded','false')}
+ const t=e.target.closest('[data-au]');if(!t)return;e.preventDefault();const k=t.dataset.au;
  if(k==='in'||k==='up')auOpen(k);
- else if(k==='x')$('au').classList.remove('on');
+ else if(k==='forgot')auForgot();
+ else if(k==='delete-start'){if(accountMenu)accountMenu.hidden=true;$('auth').querySelector('[data-account-menu]')?.setAttribute('aria-expanded','false');auDeleteConfirm()}
+ else if(k==='x'){if(!accountDeletionInProgress)$('au').classList.remove('on')}
  else if(k==='out'){if(!authClient)return toast('Supabase Auth is not configured');t.disabled=true;if(cur&&!await persistCurrentProject()){t.disabled=false;return}const{error}=await authClient.auth.signOut();t.disabled=false;if(error){console.error('Supabase sign-out failed:',error);return toast('Could not log out. Please try again.')}toast('Logged out')}
  else if(k==='edit'){const email=$('au').firstElementChild.dataset.verifyEmail||'';auOpen('up');$('a2').value=email}
  else if(k==='resend'){if(!authClient)return authMessage('Email confirmation is unavailable. Refresh the page and try again.');const email=$('au').firstElementChild.dataset.verifyEmail,button=t;button.disabled=true;button.textContent='Sending…';authMessage('');try{const{error}=await authClient.auth.resend({type:'signup',email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;authMessage('A new confirmation email is on its way. Check your inbox and spam folder.','success')}catch(error){console.error('Could not resend confirmation email:',error);authMessage(error.message||'Could not resend the email. Please try again.')}finally{button.disabled=false;button.textContent='Resend confirmation email'}}
+ else if(k==='reset-request'){
+  const email=$('a2').value.trim(),submit=t;
+  authMessage('');if(!/\S+@\S+\.\S+/.test(email))return authMessage('Enter a valid email address.');
+  if(!authClient)return authMessage('Password recovery is unavailable because Supabase Auth could not initialize. Refresh the page and try again.');
+  submit.disabled=true;submit.textContent='Sending…';
+  try{const{error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;auResetSent()}
+  catch(error){console.error('Could not send password-reset email:',error);authMessage(error.message||'Could not send the reset email. Please try again.')}
+  finally{submit.disabled=false;submit.textContent='Send reset link'}
+ }
+ else if(k==='password-update'){
+  const password=$('a3').value,confirmation=$('a4').value,submit=t;
+  authMessage('');if(password.length<6)return authMessage('Use a password with at least 6 characters.');if(password!==confirmation)return authMessage('The passwords do not match.');
+  if(!authClient)return authMessage('Password recovery is unavailable. Refresh the page and try again.');
+  submit.disabled=true;submit.textContent='Updating…';
+  try{const{error}=await authClient.auth.updateUser({password});if(error)throw error;history.replaceState(null,'',location.pathname+location.search);passwordRecoveryMode=false;$('au').classList.remove('on');toast('Your password has been updated.')}
+  catch(error){console.error('Could not update the recovered password:',error);authMessage(error.message||'Could not update your password. Please try again.')}
+  finally{submit.disabled=false;submit.textContent='Update password'}
+ }
+ else if(k==='delete-account'){
+  const password=$('deletePassword').value,phrase=$('deletePhrase').value,submit=t,email=user?.email;
+  authMessage('');if(phrase!=='DELETE')return authMessage('Type DELETE exactly to confirm.');if(!password)return authMessage('Enter your current password to continue.');
+  if(!authClient||!email||!BACKEND.anonKey)return authMessage('Account deletion is unavailable because Supabase Auth is not configured. Refresh the page and try again.');
+  accountDeletionInProgress=true;submit.disabled=true;submit.textContent='Verifying and deleting…';
+  try{
+   const{error:reauthError}=await authClient.auth.signInWithPassword({email,password});if(reauthError)throw reauthError;
+   $('deletePassword').value='';
+   const{data:sessionData,error:sessionError}=await authClient.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error('Your session expired. Please sign in again.');
+   const response=await fetch(BACKEND.supabaseUrl.replace(/\/+$/,'')+'/functions/v1/delete-account',{method:'POST',headers:{Authorization:'Bearer '+sessionData.session.access_token,apikey:BACKEND.anonKey,'Content-Type':'application/json'},body:JSON.stringify({confirmation:'DELETE'})});
+   let result={};try{result=await response.json()}catch(error){console.error('Could not read the account-deletion response:',error)}
+   if(!response.ok)throw new Error(result.error||'Could not delete your account. Please try again.');
+   passwordRecoveryMode=false;$('au').classList.remove('on');
+   const{error:signOutError}=await authClient.auth.signOut({scope:'local'});if(signOutError)console.error('Could not clear the deleted account session:',signOutError);
+   await applyAuthSession(null);accountDeletionInProgress=false;toast('Your account and published sites were deleted.')
+  }catch(error){console.error('Account deletion request failed:',error);authMessage(error.message||'Could not delete your account. Please try again.')}
+  finally{accountDeletionInProgress=false;submit.disabled=false;submit.textContent='Delete account permanently'}
+ }
  else if(k==='go'){const up=!!$('a1'),n=up?$('a1').value.trim():'',m=$('a2').value.trim(),p=$('a3').value,submit=$('au').querySelector('[data-au=go]');
   authMessage('');if(up&&!n)return authMessage('Enter your name.');if(!/\S+@\S+\.\S+/.test(m))return authMessage('Enter a valid email address.');if(p.length<(up?6:1))return authMessage(up?'Use a password with at least 6 characters.':'Enter your password.');if(!authClient)return authMessage('Sign-in is unavailable because Supabase Auth could not initialize. Refresh the page and try again.');
   submit.disabled=true;submit.textContent=up?'Creating account…':'Signing in…';
@@ -2262,7 +2406,7 @@ document.addEventListener('click',async e=>{if(e.target.id==='au')return $('au')
   catch(error){console.error('Supabase Auth request failed:',error);const message=error.message||'Please try again.';authMessage(message)}finally{submit.disabled=false;submit.textContent=up?'Create account':'Sign in'}}
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const menu=$('accountMenu');if(menu&&!menu.hidden){menu.hidden=true;const trigger=$('auth').querySelector('[data-account-menu]');trigger.setAttribute('aria-expanded','false');trigger.focus()}});
-$('au').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')$('au').querySelector('[data-au=go]').click()});
+$('au').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const submit=$('au').querySelector('[data-au=go],[data-au=reset-request],[data-au=password-update],[data-au=delete-account]');if(submit)submit.click()});
 /* ---------- Per-text font toolbar ---------- */
 const tb=$('tb');let tel=null;
 const ff1=x=>(x||'').split(',')[0].replace(/['"]/g,'').trim().toLowerCase();
@@ -2751,15 +2895,15 @@ function buildSite({forDeploy=false}={}){
  add('style.css',siteCss(th,st));
  add('site.js',SITE_JS);
  if(TRACK.key)add('track.js',trackJs(TRACK.url,TRACK.key));
- add('README.txt',name+'\n'+'='.repeat(name.length)+'\n\nOpen index.html in a browser to view the site. Every page is its own .html file and they all share style.css and site.js. Product photos are in the images folder.\n\nTo put it online, upload this whole folder to any static host (Netlify, GitHub Pages, Cloudflare Pages, and so on).\n\nGood to know:\n- Free digital product files are included in the downloads folder. Paid digital files are not included in public exports.\n- Checkout is a demo and takes no payment; paid digital downloads are not delivered until real payments and secure file delivery are implemented.\n- Contact and email signup forms can be connected in the builder: open the section Design menu, enter the HTTPS form endpoint from a hosted provider such as Formspree, and save it. The provider must allow browser submissions (CORS) and accept POST form data with an HTTP success response. Form submissions go directly to that provider, not Webelo.\n- Forms without a saved endpoint do not send submissions and show a setup message.\n- The cart is remembered in the visitor\'s browser. Some browsers do not share it between pages when files are opened straight from disk, but it works once the site is hosted or served from a local server.\n- Review the starter Terms of Service and Privacy Policy text with a professional before you publish.\n');
+ add('README.txt',name+'\n'+'='.repeat(name.length)+'\n\nOpen index.html in a browser to view the site. Every page is its own .html file and they all share style.css and site.js. Product photos are in the images folder.\n\nTo put it online, upload this whole folder to any static host (Netlify, GitHub Pages, Cloudflare Pages, and so on).\n\nGood to know:\n- Free digital product files are included in the downloads folder. Paid digital files are not included in public exports.\n- Checkout is a demo and takes no payment; paid download emails are not sent until a verified checkout flow is connected.\n- Contact and email signup forms can be connected in the builder: open the section Design menu, enter the HTTPS form endpoint from a hosted provider such as Formspree, and save it. The provider must allow browser submissions (CORS) and accept POST form data with an HTTP success response. Form submissions go directly to that provider, not Webelo.\n- Forms without a saved endpoint do not send submissions and show a setup message.\n- The cart is remembered in the visitor\'s browser. Some browsers do not share it between pages when files are opened straight from disk, but it works once the site is hosted or served from a local server.\n- Review the starter Terms of Service and Privacy Policy text with a professional before you publish.\n');
  return{blob:makeZip(files),name:slug(name)+'.zip'}}
 $('dl').onclick=()=>{
  try{const r=buildSite(),a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Site downloaded as '+r.name)}
  catch(err){console.error(err);toast('Could not build the download')}};
 
 /* ---------- Backend config ---------- */
-const BACKEND={supabaseUrl:'https://zvxadjnrlirvwktdsjmx.supabase.co',anonKey:'sb_publishable_AcH7mU6CV8vLKd30JK787g_hpsstXUh',token:'',siteId:'e59b5372-5632-48d8-b9ca-1f1503d76a62',siteKey:'f4783c22ddef7d0a9a277455'};
-const TRACK={get url(){return BACKEND.supabaseUrl+'/functions/v1/collect'},get key(){return BACKEND.supabaseUrl&&BACKEND.siteKey}};
+const BACKEND={supabaseUrl:'https://zvxadjnrlirvwktdsjmx.supabase.co',anonKey:'sb_publishable_AcH7mU6CV8vLKd30JK787g_hpsstXUh',token:''};
+const TRACK={get url(){return BACKEND.supabaseUrl+'/functions/v1/collect'},get key(){return BACKEND.supabaseUrl&&projectAnalyticsSites.get(cur?.id)?.site_key}};
 const trackJs=(U,K)=>`(function(){
 if(navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return;
 var U=${JSON.stringify(U)},K=${JSON.stringify(K)};
@@ -2783,32 +2927,26 @@ let dbProject=null;
 const dbMoney=c=>'$'+(c/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const dbDay=d=>d.toISOString().slice(0,10);
 function dbRange(days){const t=new Date();t.setUTCHours(24,0,0,0);DB.t=t;DB.f=new Date(+t-days*864e5);DB.d=days}
-function dbSample(f,t){let seed=(Math.floor(f/864e5)*7+Math.floor(t/864e5))>>>0;const r=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
- const daily=[];let V=0,PV=0;for(let d=new Date(f);d<t;d=new Date(+d+864e5)){const v=Math.round(40+r()*60),w=Math.round(v*(1.6+r()));V+=v;PV+=w;daily.push({d:dbDay(d),visitors:v,views:w})}
- const W=[.4,.25,.15,.12,.08],cart=Math.round(V*.09),co=Math.round(cart*.55),pu=Math.round(co*.6),names=(dbProject&&dbProject.products&&dbProject.products.length?dbProject.products.map(x=>x.n||'Product'):['Product A','Product B','Product C']).slice(0,5);
- const split=(a,n)=>a.map((x,i)=>({name:x,n:Math.round(n*W[i])}));
- return{visitors:V,sessions:Math.round(V*1.15),pageviews:PV,orders:pu,revenue_cents:pu*(4200+Math.round(r()*3000)),funnel:{visitors:V,cart,checkout:co,purchases:pu},
-  top_pages:split(['/','/shop.html','/about.html','/contact.html'],PV).map(x=>({path:x.name,views:x.n})),
-  top_products:names.map((n,i)=>({name:n,units:Math.max(1,Math.round(pu*W[i])),revenue_cents:Math.round(pu*W[i])*4500})),
-  sources:split(['Direct','google.com','instagram.com','newsletter','x.com'],V),
-  devices:['mobile','desktop','tablet'].map((n,i)=>({name:n,n:Math.round(V*[.58,.36,.06][i])})),daily}}
 async function dbData(){
- if(BACKEND.supabaseUrl&&BACKEND.siteId){
-  const r=await fetch(BACKEND.supabaseUrl+'/rest/v1/rpc/site_stats',{method:'POST',headers:{apikey:BACKEND.anonKey,Authorization:'Bearer '+(BACKEND.token||BACKEND.anonKey),'Content-Type':'application/json'},body:JSON.stringify({p_site:BACKEND.siteId,p_from:DB.f.toISOString(),p_to:DB.t.toISOString()})});
-  if(!r.ok)throw new Error('Stats request failed ('+r.status+')');return{live:true,s:await r.json()}}
- return{live:false,s:dbSample(DB.f,DB.t)}}
+ const site=projectAnalyticsSites.get(dbProject?.id);
+ if(!site)return{setupError:analyticsSetupError||'Analytics has not been connected to this project yet. Retry setup or reload your projects.'};
+ if(!BACKEND.supabaseUrl||!BACKEND.anonKey)throw new Error('Supabase analytics is not configured.');
+ const r=await fetch(BACKEND.supabaseUrl+'/rest/v1/rpc/site_stats',{method:'POST',headers:{apikey:BACKEND.anonKey,Authorization:'Bearer '+(BACKEND.token||BACKEND.anonKey),'Content-Type':'application/json'},body:JSON.stringify({p_site:site.id,p_from:DB.f.toISOString(),p_to:DB.t.toISOString()})});
+ if(!r.ok)throw new Error('Stats request failed ('+r.status+')');
+ return{live:true,s:await r.json()}}
 const dbRows=(a,k,v,fmt)=>{const m=Math.max(1,...a.map(x=>+x[v]));return a.length?a.map(x=>`<div class="rw"><span title="${ea(String(x[k]))}">${ea(String(x[k]))}</span><i><u style="width:${Math.round(+x[v]/m*100)}%"></u></i><em>${fmt?fmt(x):x[v]}</em></div>`).join(''):'<p class="hint">No data yet.</p>'};
 async function dbRender(){
  const c=$('dbAnalytics'),rg=[7,30,90].map(n=>`<button class="chip${DB.d===n?' on':''}" data-db-range="${n}">${n} days</button>`).join('');
  c.innerHTML='<p class="hint" role="status">Loading analytics…</p>';let o;
  try{o=await dbData()}catch(err){c.innerHTML='<p class="hint" role="alert">Could not load analytics: '+ea(err.message)+'</p>';return}
+ if(o.setupError){c.innerHTML=`<div class="pn"><h3>Analytics unavailable</h3><p class="hint" role="status">${ea(o.setupError)}</p><button class="chip" type="button" data-analytics-retry>Retry setup</button></div>`;return}
  const s=o.s,f=s.funnel,cr=f.visitors?(f.purchases/f.visitors*100).toFixed(1)+'%':'0%',aov=s.orders?dbMoney(s.revenue_cents/s.orders):'$0.00',mx=Math.max(1,...s.daily.map(x=>x.visitors));
  const fn=[['Visitors',f.visitors],['Added to cart',f.cart],['Started checkout',f.checkout],['Purchased',f.purchases]].map(x=>({n:x[0],v:x[1]}));
- c.innerHTML=`<div class="dh"><span class="tag">${o.live?'Live data':'Sample data'}</span><div class="dr">${rg}<input type="date" id="dbf" value="${dbDay(DB.f)}" aria-label="From"><input type="date" id="dbt" value="${dbDay(new Date(+DB.t-864e5))}" aria-label="To"></div></div>
+ c.innerHTML=`<div class="dh"><span class="tag">Live data</span><div class="dr">${rg}<input type="date" id="dbf" value="${dbDay(DB.f)}" aria-label="From"><input type="date" id="dbt" value="${dbDay(new Date(+DB.t-864e5))}" aria-label="To"></div></div>
  <div class="kp"><div class="k"><span>Visitors</span><b>${s.visitors.toLocaleString()}</b></div><div class="k"><span>Sessions</span><b>${s.sessions.toLocaleString()}</b></div><div class="k"><span>Conversion rate</span><b>${cr}</b></div><div class="k"><span>Revenue</span><b>${dbMoney(s.revenue_cents)}</b></div><div class="k"><span>Avg order value</span><b>${aov}</b></div></div>
  <div class="pn" style="margin-bottom:12px"><h3>Visitors per day</h3><div class="bars" role="img" aria-label="Visitors per day">${s.daily.map(x=>`<u style="height:${Math.round(x.visitors/mx*100)}%" title="${x.d}: ${x.visitors}"></u>`).join('')}</div></div>
  <div class="gr"><div class="pn"><h3>Funnel</h3>${dbRows(fn,'n','v')}</div><div class="pn"><h3>Top pages</h3>${dbRows(s.top_pages,'path','views')}</div><div class="pn"><h3>Top products</h3>${dbRows(s.top_products,'name','revenue_cents',x=>dbMoney(x.revenue_cents))}</div><div class="pn"><h3>Traffic sources</h3>${dbRows(s.sources,'name','n')}</div><div class="pn"><h3>Devices</h3>${dbRows(s.devices,'name','n')}</div></div>
- ${o.live?'':'<p class="hint">This is made-up sample data. Fill in the BACKEND settings in the code to see real numbers.</p>'}`}
+ `}
 function dbSetTab(tab){
  const active=tab==='products'?'products':tab==='digital-products'?'digital-products':'analytics';
  [['dbTabAnalytics','analytics'],['dbTabProducts','products'],['dbTabDigitalProducts','digital-products']].forEach(([id,name])=>{
@@ -2819,7 +2957,7 @@ function dbSetTab(tab){
  $('dbAnalytics').hidden=active!=='analytics';$('dbProducts').hidden=active!=='products';$('dbDigitalProducts').hidden=active!=='digital-products';
  if(active==='products')prRender();else if(active==='digital-products')digitalRender();else dbRender();
 }
-function dbOpen(p,{updateUrl=true}={}){dbProject=p;pcur=p;historyFor(p);p.products=p.products||[];p.digitalProducts=p.digitalProducts||[];$('dbTitle').textContent=p.name;$('dbSubtitle').textContent='Analytics for your configured Supabase site · products for this project';if(!DB.f)dbRange(30);$('home').style.display='none';$('editor').classList.remove('on','view-enter','view-exit');$('db').classList.add('on');if(updateUrl&&p.id)setDashboardRoute(p.id);dbSetTab('analytics')}
+function dbOpen(p,{updateUrl=true}={}){dbProject=p;pcur=p;historyFor(p);p.products=p.products||[];p.digitalProducts=p.digitalProducts||[];$('dbTitle').textContent=p.name;$('dbSubtitle').textContent='Analytics and products for this project';if(!DB.f)dbRange(30);$('home').style.display='none';$('editor').classList.remove('on','view-enter','view-exit');$('db').classList.add('on');if(updateUrl&&p.id)setDashboardRoute(p.id);dbSetTab('analytics')}
 function dbClose({updateUrl=true}={}){
  const id=dashboardRouteId();
  if(updateUrl&&id){
@@ -2828,7 +2966,7 @@ function dbClose({updateUrl=true}={}){
  }
  $('db').classList.remove('on');$('home').style.display='';renderHome();
 }
-$('db').addEventListener('click',e=>{if(e.target.closest('[data-db-close]'))return dbClose();const tab=e.target.closest('[data-db-tab]');if(tab)return dbSetTab(tab.dataset.dbTab);const range=e.target.closest('[data-db-range]');if(range){dbRange(+range.dataset.dbRange);dbRender()}});
+$('db').addEventListener('click',async e=>{if(e.target.closest('[data-db-close]'))return dbClose();const tab=e.target.closest('[data-db-tab]');if(tab)return dbSetTab(tab.dataset.dbTab);const retry=e.target.closest('[data-analytics-retry]');if(retry){const project=dbProject;retry.disabled=true;try{const sites=await ensureProjectAnalyticsSites(project?[project]:[]),site=sites.get(project?.id);if(!site)throw new Error('No analytics site was returned for this project.');projectAnalyticsSites.set(project.id,site);analyticsSetupError=''}catch(error){console.error('Could not retry project analytics setup:',error);analyticsSetupError=ANALYTICS_SETUP_MESSAGE;toast('Could not set up analytics. Please try again.')}return dbRender()}const range=e.target.closest('[data-db-range]');if(range){dbRange(+range.dataset.dbRange);dbRender()}});
 $('db').addEventListener('change',e=>{if(e.target.id!=='dbf'&&e.target.id!=='dbt')return;const f=$('dbf').value,t=$('dbt').value;if(!f||!t||f>t)return;DB.f=new Date(f+'T00:00:00Z');DB.t=new Date(+new Date(t+'T00:00:00Z')+864e5);DB.d=0;dbRender()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('db').classList.contains('on'))dbClose()});
 
