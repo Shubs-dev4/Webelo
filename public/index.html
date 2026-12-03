@@ -542,7 +542,8 @@ select option::checkmark{display:none}
 .settings-nav button:hover{background:#f8f6ff;color:#5722e8}
 .settings-nav button.on{background:#f2edff;color:#5722e8}
 .settings-nav svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.settings-panels{display:grid;gap:18px;min-width:0}
+.settings-panels{min-width:0}
+.settings-panels[hidden],.settings-panel[hidden]{display:none}
 .account-settings-card{scroll-margin-top:24px;margin:0;padding:26px 28px;border:1px solid #e9e5f4;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(31,22,65,.045)}
 .settings-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
 .account-settings-card h2{margin:0;color:#24203a;font-size:19px;letter-spacing:-.015em}
@@ -567,6 +568,24 @@ select option::checkmark{display:none}
 .settings-action-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .settings-action-copy{min-width:0}
 .settings-action-copy p{margin:5px 0 0;color:#77728f;font-size:14px}
+.settings-workspace-summary{margin:0 0 18px;color:#77728f;font-size:14px}
+.settings-workspace-list{display:grid;gap:10px}
+.settings-workspace-project{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 16px;border:1px solid #eeeaf7;border-radius:12px;background:#fff}
+.settings-workspace-project>div{min-width:0}
+.settings-workspace-project strong,.settings-workspace-project span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-workspace-project strong{color:#27233f;font-size:14px}
+.settings-workspace-project span{margin-top:4px;color:#77728f;font-size:12px}
+.settings-project-status{flex:0 0 auto;padding:5px 9px;border:1px solid #e9e5f4;border-radius:999px;background:#faf9fd;color:#686481;font-size:11px;font-weight:600}
+.settings-workspace-project .settings-project-status{margin:0}
+.settings-project-status[data-published=true]{border-color:#b7dfc2;background:#eef8f0;color:#24713a}
+.settings-empty{padding:24px;border:1px dashed #d9d2e8;border-radius:12px;color:#77728f;text-align:center}
+.settings-empty p{margin:0 0 14px}
+.settings-preference{display:flex;align-items:flex-start;gap:14px;padding:18px;border:1px solid #eeeaf7;border-radius:12px;background:#fff}
+.settings-preference input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#5722e8}
+.settings-preference label{font-size:14px}
+.settings-preference p{margin:5px 0 0;color:#77728f;font-size:13px;font-weight:400}
+.settings-preference-message{min-height:1.5em;margin:12px 0 0;color:#24713a;font-size:13px}
+.settings-preference-message.error{color:#b42318}
 .account-settings-card.danger{border-color:#f0dada;background:linear-gradient(135deg,#fff 0%,#fffafa 100%)}
 .account-settings-card.danger .settings-action-icon{border-color:#f3d9d9;background:#fff4f4;color:#b42318}
 .account-settings-card.danger .btn{flex-shrink:0;border-color:#b42318;background:#b42318;color:#fff}
@@ -574,6 +593,7 @@ select option::checkmark{display:none}
 @media(max-width:900px){.account-settings{padding:34px 24px 64px}.account-settings-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}.account-settings-card{padding:22px}}
 @media(max-width:680px){.account-settings{padding:28px 18px 52px}.account-settings-heading{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:22px}.account-settings h1{font-size:32px}.settings-identity{min-width:0;width:100%}.account-settings-layout{grid-template-columns:minmax(0,1fr)}.settings-nav{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px}.settings-nav-label{display:none}.settings-nav button{justify-content:center;gap:7px;padding:10px 6px;font-size:12px}.settings-nav svg{width:16px;height:16px}.account-settings-card{padding:20px}.account-settings-fields{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.settings-nav button{flex-direction:column;gap:4px}.settings-action{align-items:flex-start;flex-direction:column}.settings-action-main{align-items:flex-start}.settings-action>.btn{margin-left:61px}.settings-form-footer{align-items:flex-start;flex-direction:column}.settings-form-footer .btn{align-self:flex-end}}
+html[data-reduce-motion] *,html[data-reduce-motion] *::before,html[data-reduce-motion] *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;transition-delay:0ms!important}
 
 #tb .tcl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
 #tb input[type=color]{flex-shrink:0}
@@ -1209,17 +1229,17 @@ qs('h1')  qsa('p')  print(x)  cls()  undo()  redo()  help()
   <header class="top"><button class="brand info-home" type="button" data-settings-home aria-label="Webelo home — return to projects" title="Return to projects"><img class="brand-logo" src="logo.svg" alt=""></button></header>
   <main class="account-settings">
     <header class="account-settings-heading">
-      <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="accountSettingsTitle" tabindex="-1">Account settings</h1><p class="lead">Manage your profile and keep your account secure.</p></div>
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="accountSettingsTitle" tabindex="-1">Account settings</h1><p class="lead">Manage your profile, workspace, and preferences.</p></div>
       <div class="settings-identity"><span class="settings-avatar" id="accountSettingsAvatar" aria-hidden="true"></span><div><strong id="accountSettingsIdentityName"></strong><span id="accountSettingsIdentityEmail"></span></div></div>
     </header>
     <div class="account-settings-layout">
-      <nav class="settings-nav" aria-label="Account settings sections">
-        <p class="settings-nav-label">ACCOUNT</p>
-        <button class="on" type="button" data-settings-section="accountSettingsForm" aria-controls="accountSettingsForm" aria-current="location"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="3"/><path d="M4.5 17a5.5 5.5 0 0 1 11 0"/></svg><span>Profile</span></button>
-        <button type="button" data-settings-section="accountSecurity" aria-controls="accountSecurity"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span>Security</span></button>
-        <button type="button" data-settings-section="accountDeletion" aria-controls="accountDeletion"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button>
+      <nav class="settings-nav" role="tablist" aria-label="Account settings sections" aria-orientation="vertical">
+        <p class="settings-nav-label" role="presentation">ACCOUNT</p>
+        <button class="on" id="accountProfileTab" type="button" role="tab" data-settings-section="accountProfilePanel" aria-controls="accountProfilePanel" aria-selected="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="3"/><path d="M4.5 17a5.5 5.5 0 0 1 11 0"/></svg><span>Profile</span></button>
+        <button id="accountWorkspaceTab" type="button" role="tab" data-settings-section="accountWorkspacePanel" aria-controls="accountWorkspacePanel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 6.5h6l1.5 1.7h7.5v7.3a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 2.5 15.5z"/><path d="M2.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h4L10 5.7h4"/></svg><span>Workspace</span></button>
+        <button id="accountPreferencesTab" type="button" role="tab" data-settings-section="accountPreferencesPanel" aria-controls="accountPreferencesPanel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 2.8h3.6l.5 2a6 6 0 0 1 1.3.8l1.9-.7 1.8 3.1-1.5 1.4a6 6 0 0 1 0 1.5l1.5 1.4-1.8 3.1-1.9-.7a6 6 0 0 1-1.3.8l-.5 2H8.2l-.5-2a6 6 0 0 1-1.3-.8l-1.9.7-1.8-3.1 1.5-1.4a6 6 0 0 1 0-1.5L2.7 7.9l1.8-3.1 1.9.7a6 6 0 0 1 1.3-.8z"/><circle cx="10" cy="10" r="2.2"/></svg><span>Preferences</span></button>
       </nav>
-      <div class="settings-panels">
+      <div class="settings-panels" role="tabpanel" aria-labelledby="accountProfileTab" id="accountProfilePanel" tabindex="0">
         <form class="account-settings-card" id="accountSettingsForm" aria-labelledby="accountProfileTitle">
           <div class="settings-card-heading"><div><h2 id="accountProfileTitle">Profile details</h2><p class="card-description">This information appears on your Webelo account.</p></div><span class="settings-badge">PERSONAL</span></div>
           <div class="account-settings-fields">
@@ -1234,13 +1254,24 @@ qs('h1')  qsa('p')  print(x)  cls()  undo()  redo()  help()
             <button class="btn ghost" id="accountPasswordReset" type="button">Send reset link</button>
           </div>
         </section>
-        <section class="account-settings-card danger" id="accountDeletion" aria-labelledby="accountDeleteTitle">
-          <div class="settings-action">
-            <div class="settings-action-main"><span class="settings-action-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg></span><div class="settings-action-copy"><h2 id="accountDeleteTitle">Delete account</h2><p>Permanently delete your account, projects, and associated data.</p></div></div>
-            <button class="btn" type="button" data-au="delete-start">Delete account</button>
-          </div>
-        </section>
       </div>
+      <section class="settings-panel" id="accountWorkspacePanel" role="tabpanel" aria-labelledby="accountWorkspaceTab" hidden>
+        <article class="account-settings-card">
+          <div class="settings-card-heading"><div><h2>Your workspace</h2><p class="card-description">A snapshot of the websites in your account.</p></div><span class="settings-badge">PROJECTS</span></div>
+          <p class="settings-workspace-summary" id="accountWorkspaceSummary" role="status" aria-live="polite"></p>
+          <div class="settings-workspace-list" id="accountWorkspaceProjects"></div>
+        </article>
+      </section>
+      <section class="settings-panel" id="accountPreferencesPanel" role="tabpanel" aria-labelledby="accountPreferencesTab" tabindex="0" hidden>
+        <article class="account-settings-card">
+          <div class="settings-card-heading"><div><h2>Interface preferences</h2><p class="card-description">Choose how motion is shown while you use Webelo.</p></div><span class="settings-badge">ACCESSIBILITY</span></div>
+          <div class="settings-preference">
+            <input id="accountReduceMotion" type="checkbox">
+            <div><label for="accountReduceMotion">Reduce interface animations</label><p>Minimize page transitions and visual motion. This preference is saved on this device.</p></div>
+          </div>
+          <p class="settings-preference-message" id="accountPreferenceMessage" role="status" aria-live="polite"></p>
+        </article>
+      </section>
     </div>
   </main>
 </section>
@@ -1620,7 +1651,7 @@ $('projectNotice').onclick=async e=>{
  if(e.target.closest('[data-plan-manage]'))return openUpgradeDialog();
  if(e.target.closest('[data-plan-retry]'))return refreshPlan(currentUserId,projectLoadId);
  if(!e.target.closest('[data-project-retry]'))return;
- projectLoadState='loading';renderHome();
+ projectLoadState='loading';renderHome();accountWorkspaceRender();
  try{const{data,error}=await authClient.auth.getSession();if(error)throw error;await applyAuthSession(data.session)}
  catch(error){console.error('Could not reload saved projects:',error);projectLoadState='error';renderHome()}
 };
@@ -1736,11 +1767,11 @@ async function loadProjects(ownerId,loadId){
   catch(error){if(loadId!==projectLoadId)return;console.error('Could not set up project-specific analytics:',error);setupError=ANALYTICS_SETUP_MESSAGE}
   if(loadId!==projectLoadId||ownerId!==currentUserId)return;
   projects=loadedProjects;projectAnalyticsSites=analyticsSites;analyticsSetupError=setupError;
-  projectLoadState='ready';planLoading=true;renderHome(true);await refreshPlan(ownerId,loadId);if(loadId!==projectLoadId||ownerId!==currentUserId)return;restoreProjectRoute();
+  projectLoadState='ready';planLoading=true;renderHome(true);accountWorkspaceRender();await refreshPlan(ownerId,loadId);if(loadId!==projectLoadId||ownerId!==currentUserId)return;restoreProjectRoute();
  }catch(error){
   if(loadId!==projectLoadId)return;
   console.error('Could not load saved projects from Supabase:',error);
-  projects=[];projectAnalyticsSites=new Map();analyticsSetupError='';projectLoadState='error';planLoading=false;planStatus='unknown';renderHome();
+  projects=[];projectAnalyticsSites=new Map();analyticsSetupError='';projectLoadState='error';planLoading=false;planStatus='unknown';renderHome();accountWorkspaceRender();
  }
 }
 async function ensureProjectAnalyticsSites(projectList){
@@ -2508,6 +2539,7 @@ function accountSettingsShow(on){
   $('accountSettingsAvatar').textContent=name.charAt(0).toUpperCase();
   $('accountSettingsMessage').textContent='';
   $('accountSettingsMessage').classList.remove('error');
+  accountWorkspaceRender();
   page.classList.add('on');
   $('home').style.display='none';
   $('accountSettingsTitle').focus();
@@ -2517,6 +2549,26 @@ function accountSettingsShow(on){
   renderHome();
  }
  scrollTo(0,0);
+}
+function accountWorkspaceRender(){
+ const summary=$('accountWorkspaceSummary'),list=$('accountWorkspaceProjects');
+ list.replaceChildren();
+ if(projectLoadState==='loading'){summary.textContent='Loading your projects…';return}
+ if(projectLoadState==='error'){summary.textContent='Your projects could not be loaded. Return to Projects and try again.';return}
+ const publishedCount=projects.filter(project=>project.published===true).length;
+ summary.textContent=`${projects.length} project${projects.length===1?'':'s'} · ${publishedCount} published`;
+ if(!projects.length){
+  list.innerHTML='<div class="settings-empty"><p>Your workspace is ready for its first project.</p><button class="btn ghost" type="button" data-settings-home>Go to Projects</button></div>';
+  return;
+ }
+ list.innerHTML=projects.map(project=>{
+  const pages=Array.isArray(project.pages)&&project.pages.length?project.pages:[project];
+  const sections=pages.reduce((count,page)=>count+(Array.isArray(page.sections)?page.sections.length:0),0);
+  const status=project.published===true;
+  const edited=Date.parse(project.updated_at||'');
+  const editedLabel=Number.isFinite(edited)?projectEditedLabel(edited):'Last edited unknown';
+  return `<div class="settings-workspace-project"><div><strong>${ea(project.name||'Untitled project')}</strong><span>${pages.length} page${pages.length===1?'':'s'} · ${sections} sections · ${ea(editedLabel)}</span></div><span class="settings-project-status" data-published="${status}">${status?'Published':'Unpublished'}</span></div>`;
+ }).join('');
 }
 function accountSettingsMessage(message,error=false){
  const status=$('accountSettingsMessage');
@@ -2652,15 +2704,57 @@ document.addEventListener('click',e=>{
    }catch(error){console.error('Could not send the account password reset email:',error);accountSettingsMessage(error.message||'Could not send a password reset email. Please try again.',true)}
    finally{button.disabled=false;button.textContent='Send reset link'}
   });
-document.querySelectorAll('[data-settings-section]').forEach(button=>button.addEventListener('click',()=>{
-  document.querySelectorAll('[data-settings-section]').forEach(item=>{
-   const active=item===button;
-   item.classList.toggle('on',active);
-   if(active)item.setAttribute('aria-current','location');else item.removeAttribute('aria-current');
-  });
-  const section=$(button.dataset.settingsSection);
-  if(section)section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+const accountSettingsTabs=[...document.querySelectorAll('[data-settings-section]')];
+function accountSettingsSelectTab(selected,focus=false){
+ accountSettingsTabs.forEach(tab=>{
+  const active=tab===selected,panel=$(tab.dataset.settingsSection);
+  tab.classList.toggle('on',active);
+  tab.setAttribute('aria-selected',String(active));
+  tab.tabIndex=active?0:-1;
+  panel.hidden=!active;
+ });
+ if(focus)selected.focus();
+}
+accountSettingsTabs.forEach((tab,index)=>tab.addEventListener('click',()=>accountSettingsSelectTab(tab)));
+accountSettingsTabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{
+ let nextIndex;
+ if(event.key==='ArrowDown'||event.key==='ArrowRight')nextIndex=(index+1)%accountSettingsTabs.length;
+ else if(event.key==='ArrowUp'||event.key==='ArrowLeft')nextIndex=(index-1+accountSettingsTabs.length)%accountSettingsTabs.length;
+ else if(event.key==='Home')nextIndex=0;
+ else if(event.key==='End')nextIndex=accountSettingsTabs.length-1;
+ else return;
+ event.preventDefault();
+ accountSettingsSelectTab(accountSettingsTabs[nextIndex],true);
 }));
+const accountReduceMotionKey='webelo-reduce-motion';
+const accountPreferenceMessage=$('accountPreferenceMessage');
+function loadAccountMotionPreference(){
+ try{
+  const enabled=localStorage.getItem(accountReduceMotionKey)==='true';
+  $('accountReduceMotion').checked=enabled;
+  document.documentElement.toggleAttribute('data-reduce-motion',enabled);
+ }catch(error){
+  $('accountReduceMotion').disabled=true;
+  accountPreferenceMessage.textContent='Could not load this device preference. Browser storage may be unavailable.';
+  accountPreferenceMessage.classList.add('error');
+  console.error('Could not load the reduced-motion preference:',error);
+ }
+}
+$('accountReduceMotion').addEventListener('change',event=>{
+ const checkbox=event.currentTarget;
+ try{
+  localStorage.setItem(accountReduceMotionKey,String(checkbox.checked));
+  document.documentElement.toggleAttribute('data-reduce-motion',checkbox.checked);
+  accountPreferenceMessage.textContent=checkbox.checked?'Reduced motion is enabled on this device.':'Reduced motion is disabled on this device.';
+  accountPreferenceMessage.classList.remove('error');
+ }catch(error){
+  checkbox.checked=document.documentElement.hasAttribute('data-reduce-motion');
+  accountPreferenceMessage.textContent='Could not save this preference. Browser storage may be unavailable.';
+  accountPreferenceMessage.classList.add('error');
+  console.error('Could not save the reduced-motion preference:',error);
+ }
+});
+loadAccountMotionPreference();
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const menu=$('accountMenu');if(menu&&!menu.hidden){menu.hidden=true;const trigger=$('auth').querySelector('[data-account-menu]');trigger.setAttribute('aria-expanded','false');trigger.focus()}});
 $('au').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const submit=$('au').querySelector('[data-au=go],[data-au=reset-request],[data-au=password-update],[data-au=delete-account]');if(submit)submit.click()});
 /* ---------- Per-text font toolbar ---------- */
