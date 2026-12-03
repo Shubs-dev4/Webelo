@@ -600,9 +600,9 @@ html[data-reduce-motion] *,html[data-reduce-motion] *::before,html[data-reduce-m
 #home{position:relative;isolation:isolate;min-height:100vh;overflow:visible;background:#fff;color:#17152d;--home-purple:#5722e8;--home-purple-dark:#32129d;--home-ink:#17152d;--home-muted:#696782;--home-line:#e9e5f4}
 body:has(#home:not([style*="display: none"])){background:#fff}
 html[data-app-theme=dark] body:has(#home:not([style*="display: none"])){background:#15131c}
-#home .home-wave{position:fixed;z-index:0;pointer-events:none}
+#home .home-wave{position:fixed;z-index:0;pointer-events:none;overflow:visible}
 #home .home-wave--top{top:0;left:0;width:min(42vw,620px);height:auto}
-#home .home-wave--bottom{right:0;bottom:0;width:min(42vw,620px);height:auto;transform:rotate(180deg)}
+#home .home-wave--bottom{right:0;bottom:0;width:min(50vw,760px);height:auto;transform:rotate(180deg)}
 #home .home-wave .wave-motion{transform-box:fill-box;transform-origin:center;animation:waveDrift 10s ease-in-out infinite alternate}
 #home .home-wave--top .wave-base,#home .home-wave--bottom .wave-base{animation:topWaveMorph 8s ease-in-out infinite}
 @keyframes waveDrift{from{transform:translate(-8px,4px)}to{transform:translate(8px,-5px)}}
