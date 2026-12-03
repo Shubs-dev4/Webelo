@@ -602,10 +602,12 @@ body:has(#home:not([style*="display: none"])){background:#fff}
 html[data-app-theme=dark] body:has(#home:not([style*="display: none"])){background:#15131c}
 #home .home-wave{position:fixed;z-index:0;pointer-events:none;overflow:visible}
 #home .home-wave--top{top:0;left:0;width:min(42vw,620px);height:auto}
-#home .home-wave--bottom{right:0;bottom:0;width:min(42vw,620px);height:auto;transform:rotate(180deg)}
+#home .home-wave--bottom{right:-15px;bottom:0;width:min(42vw,620px);height:auto;transform:rotate(180deg)}
 #home .home-wave .wave-motion{transform-box:fill-box;transform-origin:center;animation:waveDrift 10s ease-in-out infinite alternate}
+#home .home-wave--bottom .wave-motion{animation-name:waveDriftHorizontal}
 #home .home-wave--top .wave-base,#home .home-wave--bottom .wave-base{animation:topWaveMorph 8s ease-in-out infinite}
 @keyframes waveDrift{from{transform:translate(-8px,4px)}to{transform:translate(8px,-5px)}}
+@keyframes waveDriftHorizontal{from{transform:translate(-8px,0)}to{transform:translate(8px,0)}}
 @keyframes topWaveMorph{0%,100%{d:path("M -20 0 H 660 C 574 53 503 91 405 119 C 281 154 139 142 -20 226 Z")}50%{d:path("M -20 0 H 660 C 580 90 500 126 400 139 C 270 160 125 112 -20 190 Z")}}
 @media(prefers-reduced-motion:reduce){#home .home-wave .wave-motion,#home .home-wave .wave-shape{animation:none}}
 #home .home-wave .wave-motion{animation-duration:10s!important;animation-iteration-count:infinite!important}
@@ -760,7 +762,7 @@ html[data-app-theme=dark] #editor{--editor-accent-soft:#302a3d;--editor-accent-l
    </defs>
    <g class="wave-motion">
     <path class="wave-shape wave-base" fill="url(#bottom-wave-fill)" d="M-20 0H660C574 53 503 91 405 119C281 154 139 142-20 226Z"/>
-    <path class="wave-shape wave-band-one" fill="url(#bottom-wave-band)" d="M-20 157C121 112 231 147 352 130C467 114 555 65 660 4V42C557 99 477 140 359 159C224 182 117 147-20 201Z"/>
+    <path class="wave-shape wave-band-one" fill="url(#bottom-wave-band)" d="M-20 157C121 112 231 147 352 130C467 114 555 65 660 0V42C557 99 477 140 359 159C224 182 117 147-20 201Z"/>
    </g>
   </svg>
   <header class="top"><div class="brand"><span class="brand-logo" role="img" aria-label="Webelo"><img class="brand-logo-mark" src="logo-mark.svg" alt=""><img class="brand-logo-wordmark" src="logo-wordmark.svg" alt=""></span></div><div id="auth"></div></header>
