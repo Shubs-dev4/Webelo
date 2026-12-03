@@ -520,8 +520,11 @@ select option::checkmark{display:none}
 #tb #tbx,#tb #tsx{padding:0 7px}
 #home{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;background:#fff;color:#17152d;--home-purple:#5722e8;--home-purple-dark:#32129d;--home-ink:#17152d;--home-muted:#696782;--home-line:#e9e5f4}
 #home::before,#home::after{position:fixed;z-index:0;pointer-events:none;content:""}
-#home::before{top:0;left:0;width:min(42vw,620px);height:250px;background:radial-gradient(ellipse at 0 0,rgba(161,116,255,.2),transparent 70%);clip-path:ellipse(75% 62% at 0 0)}
-#home::after{right:0;bottom:0;width:min(52vw,760px);height:360px;background:radial-gradient(ellipse at 100% 100%,transparent 0 37%,rgba(190,158,255,.18) 38% 49%,transparent 50% 59%,rgba(214,198,255,.25) 60% 72%,transparent 73%);clip-path:ellipse(95% 85% at 100% 100%)}
+#home::before{top:0;left:0;width:min(42vw,620px);height:250px;background:radial-gradient(ellipse at 0 0,rgba(161,116,255,.2),transparent 70%),radial-gradient(ellipse at 0 0,transparent 48%,rgba(190,158,255,.08) 49% 51%,transparent 52%);clip-path:ellipse(75% 62% at 0 0);transform-origin:top left;animation:homeWaveTop 16s ease-in-out infinite alternate;will-change:transform,clip-path}
+#home::after{right:0;bottom:0;width:min(52vw,760px);height:360px;background:radial-gradient(ellipse at 100% 100%,transparent 0 37%,rgba(190,158,255,.18) 38% 49%,transparent 50% 59%,rgba(214,198,255,.25) 60% 72%,transparent 73%);clip-path:ellipse(95% 85% at 100% 100%);transform-origin:bottom right;animation:homeWaveBottom 21s ease-in-out infinite alternate;will-change:transform,clip-path}
+@keyframes homeWaveTop{0%{transform:translate3d(-4px,-2px,0) scale(1);clip-path:ellipse(75% 62% at 0 0)}50%{transform:translate3d(8px,5px,0) scale(1.04);clip-path:ellipse(81% 57% at 3% 2%)}100%{transform:translate3d(1px,9px,0) scale(1.02);clip-path:ellipse(77% 65% at 1% 4%)}}
+@keyframes homeWaveBottom{0%{transform:translate3d(5px,4px,0) scale(1);clip-path:ellipse(95% 85% at 100% 100%)}50%{transform:translate3d(-12px,-8px,0) scale(1.045);clip-path:ellipse(88% 79% at 97% 96%)}100%{transform:translate3d(-4px,-13px,0) scale(1.02);clip-path:ellipse(97% 89% at 99% 98%)}}
+@media(prefers-reduced-motion:reduce){#home::before,#home::after{animation:none;will-change:auto}}
 #home .top,#home .hm{position:relative;z-index:1}
 #home .top{min-height:60px;padding:10px 32px;background:rgba(255,255,255,.92);--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2;backdrop-filter:blur(14px)}
 #home .top .brand{gap:10px}
