@@ -523,31 +523,57 @@ select option::checkmark{display:none}
 #terms.terms-enter .top{animation:docs-header-in .38s cubic-bezier(.2,.75,.25,1) both}
 #terms.terms-enter .dg>*{animation:docs-content-in .48s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--terms-delay,0ms)}
 @media(prefers-reduced-motion:reduce){#docs.docs-enter .top,#docs.docs-enter .dg>*,#terms.terms-enter .top,#terms.terms-enter .dg>*{animation:none}}
-#accountSettings{display:none;min-height:100vh;background:#fff;color:#1c1837}
+#accountSettings{display:none;min-height:100vh;background:#f7f6fb;color:#1c1837}
 #accountSettings.on{display:block}
-#accountSettings .top{background:#fff;--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2}
-.account-settings{max-width:760px;margin:0 auto;padding:52px 24px 96px}
-.account-settings .eyebrow{margin:0 0 8px;color:#5722e8;font-size:12px;font-weight:700;letter-spacing:.1em}
-.account-settings h1{margin:0;font-size:36px;letter-spacing:-.03em}
-.account-settings .lead{margin:8px 0 28px;color:#696782;font-size:16px}
-.account-settings-card{margin:16px 0 0;padding:24px;border:1px solid #eeeaf7;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(31,22,65,.06)}
-.account-settings-card h2{margin:0 0 6px;font-size:18px}
-.account-settings-card>p{margin:0 0 18px;color:#696782;font-size:14px}
-.account-settings-fields{display:grid;gap:14px;max-width:520px}
+#accountSettings .top{border-bottom:1px solid #e9e5f4;background:#fff;--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2}
+.account-settings{max-width:1320px;margin:0 auto;padding:42px clamp(24px,4vw,64px) 88px}
+.account-settings-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:32px}
+.account-settings .eyebrow{margin:0 0 8px;color:#5722e8;font-size:12px;font-weight:700;letter-spacing:.12em}
+.account-settings h1{margin:0;font-size:38px;line-height:1.15;letter-spacing:-.035em}
+.account-settings .lead{margin:9px 0 0;color:#696782;font-size:16px}
+.settings-identity{display:flex;align-items:center;gap:12px;min-width:245px;padding:10px 16px 10px 10px;border:1px solid #eeeaf7;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(31,22,65,.045)}
+.settings-avatar{display:grid;width:42px;height:42px;place-items:center;flex:0 0 42px;border-radius:13px;background:linear-gradient(145deg,#7c39f0,#4c18c7);color:#fff;font-size:17px;font-weight:700}
+.settings-identity strong,.settings-identity span{display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-identity strong{font-size:14px}.settings-identity span{margin-top:2px;color:#77728f;font-size:12px}
+.account-settings-layout{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start;gap:24px}
+.settings-nav{position:sticky;top:22px;padding:12px;border:1px solid #e9e5f4;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(31,22,65,.045)}
+.settings-nav-label{margin:4px 10px 10px;color:#8a86a1;font-size:11px;font-weight:700;letter-spacing:.12em}
+.settings-nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#625b82;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.settings-nav button:hover{background:#f8f6ff;color:#5722e8}
+.settings-nav button.on{background:#f2edff;color:#5722e8}
+.settings-nav svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.settings-panels{display:grid;gap:18px;min-width:0}
+.account-settings-card{scroll-margin-top:24px;margin:0;padding:26px 28px;border:1px solid #e9e5f4;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(31,22,65,.045)}
+.settings-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.account-settings-card h2{margin:0;color:#24203a;font-size:19px;letter-spacing:-.015em}
+.account-settings-card .card-description{margin:5px 0 0;color:#77728f;font-size:14px}
+.settings-badge{padding:5px 10px;border:1px solid #e9e5f4;border-radius:999px;background:#faf9fd;color:#686481;font-size:11px;font-weight:600;white-space:nowrap}
+.account-settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:820px}
 .account-settings label,.account-settings .field-label{display:block;color:#393451;font-size:13px;font-weight:600}
-.account-settings input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #e9e5f4;border-radius:8px;background:#fff;color:#1c1837;font:inherit}
-.account-settings input:focus{outline:2px solid rgba(87,34,232,.16);border-color:#8e6bef}
-.account-settings .email-value{margin:6px 0 0;color:#696782}
-.account-settings .settings-message{min-height:1.5em;margin:12px 0 0;color:#24713a;font-size:13px}
+.account-settings input{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid #e2deed;border-radius:9px;background:#fff;color:#1c1837;font:inherit;transition:border-color .15s,box-shadow .15s}
+.account-settings input:focus{outline:none;border-color:#8e6bef;box-shadow:0 0 0 3px rgba(87,34,232,.12)}
+.account-settings .email-value{min-height:44px;margin:7px 0 0;padding:11px 12px;border:1px solid #eeeaf7;border-radius:9px;background:#faf9fd;color:#55516d;font-size:14px}
+.account-settings .field-help{display:block;margin-top:6px;color:#8a86a1;font-size:12px;font-weight:400}
+.settings-form-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid #f0edf6}
+.account-settings .settings-message{min-height:1.5em;margin:0;color:#24713a;font-size:13px}
 .account-settings .settings-message.error{color:#b42318}
 .account-settings .btn{border-color:#5722e8;background:#5722e8;color:#fff}
 .account-settings .btn:hover{border-color:#4315c4;background:#4315c4}
-.account-settings .btn.ghost{border-color:#e9e5f4;background:transparent;color:#393451}
-.account-settings .btn.ghost:hover{background:#f8f6ff}
-.account-settings-card.danger{border-color:#f1d0d0}
-.account-settings-card.danger .btn{border-color:#b42318;background:#b42318;color:#fff}
+.account-settings .btn.ghost{border-color:#e9e5f4;background:#fff;color:#393451}
+.account-settings .btn.ghost:hover{background:#f8f6ff;color:#5722e8}
+.settings-action{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.settings-action-main{display:flex;align-items:center;gap:15px;min-width:0}
+.settings-action-icon{display:grid;width:46px;height:46px;place-items:center;flex:0 0 46px;border:1px solid #e9e5f4;border-radius:13px;background:#f8f6ff;color:#5722e8}
+.settings-action-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.settings-action-copy{min-width:0}
+.settings-action-copy p{margin:5px 0 0;color:#77728f;font-size:14px}
+.account-settings-card.danger{border-color:#f0dada;background:linear-gradient(135deg,#fff 0%,#fffafa 100%)}
+.account-settings-card.danger .settings-action-icon{border-color:#f3d9d9;background:#fff4f4;color:#b42318}
+.account-settings-card.danger .btn{flex-shrink:0;border-color:#b42318;background:#b42318;color:#fff}
 .account-settings-card.danger .btn:hover{border-color:#921b13;background:#921b13}
-@media(max-width:600px){.account-settings{padding:36px 18px 64px}.account-settings h1{font-size:30px}.account-settings-card{padding:20px}}
+@media(max-width:900px){.account-settings{padding:34px 24px 64px}.account-settings-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}.account-settings-card{padding:22px}}
+@media(max-width:680px){.account-settings{padding:28px 18px 52px}.account-settings-heading{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:22px}.account-settings h1{font-size:32px}.settings-identity{min-width:0;width:100%}.account-settings-layout{grid-template-columns:minmax(0,1fr)}.settings-nav{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px}.settings-nav-label{display:none}.settings-nav button{justify-content:center;gap:7px;padding:10px 6px;font-size:12px}.settings-nav svg{width:16px;height:16px}.account-settings-card{padding:20px}.account-settings-fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.settings-nav button{flex-direction:column;gap:4px}.settings-action{align-items:flex-start;flex-direction:column}.settings-action-main{align-items:flex-start}.settings-action>.btn{margin-left:61px}.settings-form-footer{align-items:flex-start;flex-direction:column}.settings-form-footer .btn{align-self:flex-end}}
 
 #tb .tcl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
 #tb input[type=color]{flex-shrink:0}
@@ -1182,29 +1208,40 @@ qs('h1')  qsa('p')  print(x)  cls()  undo()  redo()  help()
 <section id="accountSettings" aria-label="Account settings">
   <header class="top"><button class="brand info-home" type="button" data-settings-home aria-label="Webelo home — return to projects" title="Return to projects"><img class="brand-logo" src="logo.svg" alt=""></button></header>
   <main class="account-settings">
-    <p class="eyebrow">YOUR ACCOUNT</p>
-    <h1 id="accountSettingsTitle" tabindex="-1">Account settings</h1>
-    <p class="lead">Manage your profile and account security.</p>
-    <form class="account-settings-card" id="accountSettingsForm">
-      <h2>Profile</h2>
-      <p>Update the name shown on your projects dashboard.</p>
-      <div class="account-settings-fields">
-        <label for="accountSettingsName">Display name<input id="accountSettingsName" name="displayName" autocomplete="name" maxlength="80" required></label>
-        <div><span class="field-label">Email address</span><p class="email-value" id="accountSettingsEmail"></p></div>
+    <header class="account-settings-heading">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="accountSettingsTitle" tabindex="-1">Account settings</h1><p class="lead">Manage your profile and keep your account secure.</p></div>
+      <div class="settings-identity"><span class="settings-avatar" id="accountSettingsAvatar" aria-hidden="true"></span><div><strong id="accountSettingsIdentityName"></strong><span id="accountSettingsIdentityEmail"></span></div></div>
+    </header>
+    <div class="account-settings-layout">
+      <nav class="settings-nav" aria-label="Account settings sections">
+        <p class="settings-nav-label">ACCOUNT</p>
+        <button class="on" type="button" data-settings-section="accountProfile" aria-controls="accountProfile" aria-current="location"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="3"/><path d="M4.5 17a5.5 5.5 0 0 1 11 0"/></svg><span>Profile</span></button>
+        <button type="button" data-settings-section="accountSecurity" aria-controls="accountSecurity"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span>Security</span></button>
+        <button type="button" data-settings-section="accountDeletion" aria-controls="accountDeletion"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button>
+      </nav>
+      <div class="settings-panels">
+        <form class="account-settings-card" id="accountSettingsForm" aria-labelledby="accountProfileTitle">
+          <div class="settings-card-heading"><div><h2 id="accountProfileTitle">Profile details</h2><p class="card-description">This information appears on your Webelo account.</p></div><span class="settings-badge">PERSONAL</span></div>
+          <div class="account-settings-fields">
+            <label for="accountSettingsName">Display name<input id="accountSettingsName" name="displayName" autocomplete="name" maxlength="80" required></label>
+            <div><span class="field-label">Email address</span><p class="email-value" id="accountSettingsEmail"></p><small class="field-help">Used for sign-in and account recovery.</small></div>
+          </div>
+          <div class="settings-form-footer"><p class="settings-message" id="accountSettingsMessage" role="status" aria-live="polite"></p><button class="btn" id="saveAccountSettings" type="submit">Save changes</button></div>
+        </form>
+        <section class="account-settings-card" id="accountSecurity" aria-labelledby="accountSecurityTitle">
+          <div class="settings-action">
+            <div class="settings-action-main"><span class="settings-action-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg></span><div class="settings-action-copy"><h2 id="accountSecurityTitle">Password and security</h2><p>Reset your password using a secure link sent to your account email.</p></div></div>
+            <button class="btn ghost" id="accountPasswordReset" type="button">Send reset link</button>
+          </div>
+        </section>
+        <section class="account-settings-card danger" id="accountDeletion" aria-labelledby="accountDeleteTitle">
+          <div class="settings-action">
+            <div class="settings-action-main"><span class="settings-action-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg></span><div class="settings-action-copy"><h2 id="accountDeleteTitle">Delete account</h2><p>Permanently delete your account, projects, and associated data.</p></div></div>
+            <button class="btn" type="button" data-au="delete-start">Delete account</button>
+          </div>
+        </section>
       </div>
-      <button class="btn" id="saveAccountSettings" type="submit">Save profile</button>
-      <p class="settings-message" id="accountSettingsMessage" role="status" aria-live="polite"></p>
-    </form>
-    <section class="account-settings-card" aria-labelledby="accountSecurityTitle">
-      <h2 id="accountSecurityTitle">Password and security</h2>
-      <p>Send a password reset link to the email address on your account.</p>
-      <button class="btn ghost" id="accountPasswordReset" type="button">Send password reset link</button>
-    </section>
-    <section class="account-settings-card danger" aria-labelledby="accountDeleteTitle">
-      <h2 id="accountDeleteTitle">Delete account</h2>
-      <p>Permanently delete your account, projects, and associated data.</p>
-      <button class="btn" type="button" data-au="delete-start">Delete account</button>
-    </section>
+    </div>
   </main>
 </section>
 
@@ -2463,8 +2500,12 @@ function accountSettingsShow(on){
  const page=$('accountSettings');
  if(on){
   if(!user){auOpen('in');authMessage('Sign in to manage your account settings.');return}
-  $('accountSettingsName').value=user.name||'';
+  const name=user.name||'Account';
+  $('accountSettingsName').value=name;
   $('accountSettingsEmail').textContent=user.email||'';
+  $('accountSettingsIdentityName').textContent=name;
+  $('accountSettingsIdentityEmail').textContent=user.email||'';
+  $('accountSettingsAvatar').textContent=name.charAt(0).toUpperCase();
   $('accountSettingsMessage').textContent='';
   $('accountSettingsMessage').classList.remove('error');
   page.classList.add('on');
@@ -2572,6 +2613,54 @@ document.addEventListener('click',async e=>{
   try{const result=up?await authClient.auth.signUp({email:m,password:p,options:{data:{full_name:n},emailRedirectTo:location.origin+location.pathname}}):await authClient.auth.signInWithPassword({email:m,password:p});if(result.error)throw result.error;if(up&&!result.data.session){auVerify(m);return}await applyAuthSession(result.data.session);$('au').classList.remove('on');toast(up?'Account created':'Welcome back')}
   catch(error){console.error('Supabase Auth request failed:',error);const message=error.message||'Please try again.';authMessage(message)}finally{submit.disabled=false;submit.textContent=up?'Create account':'Sign in'}}
 });
+document.addEventListener('click',e=>{
+  const home=e.target.closest('[data-settings-home]');
+  if(!home)return;
+  accountSettingsShow(false);
+  $('auth').querySelector('[data-account-menu]')?.focus();
+});
+  $('accountSettingsForm').addEventListener('submit',async e=>{
+   e.preventDefault();
+   const name=$('accountSettingsName').value.trim(),button=$('saveAccountSettings');
+   if(!name){accountSettingsMessage('Enter a display name.',true);$('accountSettingsName').focus();return}
+   if(!authClient||!user){accountSettingsMessage('Your session is unavailable. Sign in again and retry.',true);return}
+   accountSettingsMessage('');
+   button.disabled=true;button.textContent='Saving…';
+   try{
+    const{data,error}=await authClient.auth.updateUser({data:{full_name:name}});
+    if(error)throw error;
+    if(!data.user)throw new Error('Updated account details were not returned.');
+    user=authUser(data.user);hdrRender();
+    $('accountSettingsName').value=user.name;
+    $('accountSettingsEmail').textContent=user.email;
+     $('accountSettingsIdentityName').textContent=user.name;
+     $('accountSettingsIdentityEmail').textContent=user.email;
+     $('accountSettingsAvatar').textContent=user.name.charAt(0).toUpperCase();
+    accountSettingsMessage('Profile updated.');
+   }catch(error){console.error('Could not update the account profile:',error);accountSettingsMessage(error.message||'Could not update your profile. Please try again.',true)}
+   finally{button.disabled=false;button.textContent='Save changes'}
+  });
+  $('accountPasswordReset').addEventListener('click',async e=>{
+   const button=e.currentTarget,email=user?.email;
+   if(!authClient||!email){accountSettingsMessage('Password reset is unavailable. Sign in again and retry.',true);return}
+   accountSettingsMessage('');
+   button.disabled=true;button.textContent='Sending…';
+   try{
+    const{error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(error)throw error;
+    accountSettingsMessage(`Password reset instructions sent to ${email}.`);
+   }catch(error){console.error('Could not send the account password reset email:',error);accountSettingsMessage(error.message||'Could not send a password reset email. Please try again.',true)}
+   finally{button.disabled=false;button.textContent='Send reset link'}
+  });
+document.querySelectorAll('[data-settings-section]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-settings-section]').forEach(item=>{
+   const active=item===button;
+   item.classList.toggle('on',active);
+   if(active)item.setAttribute('aria-current','location');else item.removeAttribute('aria-current');
+  });
+  const section=$(button.dataset.settingsSection);
+  if(section)section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const menu=$('accountMenu');if(menu&&!menu.hidden){menu.hidden=true;const trigger=$('auth').querySelector('[data-account-menu]');trigger.setAttribute('aria-expanded','false');trigger.focus()}});
 $('au').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const submit=$('au').querySelector('[data-au=go],[data-au=reset-request],[data-au=password-update],[data-au=delete-account]');if(submit)submit.click()});
 /* ---------- Per-text font toolbar ---------- */
