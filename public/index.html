@@ -519,10 +519,35 @@ select option::checkmark{display:none}
 #terms{display:none;min-height:100%}
 #terms.on{display:block}
 #terms .top{border-bottom:1px solid var(--iline);background:#fff;--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2}
-#docs .top,#terms .top{height:62px;min-height:62px;padding:10px 32px}
+#docs .top,#terms .top,#accountSettings .top{height:62px;min-height:62px;padding:10px 32px}
 #terms.terms-enter .top{animation:docs-header-in .38s cubic-bezier(.2,.75,.25,1) both}
 #terms.terms-enter .dg>*{animation:docs-content-in .48s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--terms-delay,0ms)}
 @media(prefers-reduced-motion:reduce){#docs.docs-enter .top,#docs.docs-enter .dg>*,#terms.terms-enter .top,#terms.terms-enter .dg>*{animation:none}}
+#accountSettings{display:none;min-height:100vh;background:#fff;color:#1c1837}
+#accountSettings.on{display:block}
+#accountSettings .top{background:#fff;--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2}
+.account-settings{max-width:760px;margin:0 auto;padding:52px 24px 96px}
+.account-settings .eyebrow{margin:0 0 8px;color:#5722e8;font-size:12px;font-weight:700;letter-spacing:.1em}
+.account-settings h1{margin:0;font-size:36px;letter-spacing:-.03em}
+.account-settings .lead{margin:8px 0 28px;color:#696782;font-size:16px}
+.account-settings-card{margin:16px 0 0;padding:24px;border:1px solid #eeeaf7;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(31,22,65,.06)}
+.account-settings-card h2{margin:0 0 6px;font-size:18px}
+.account-settings-card>p{margin:0 0 18px;color:#696782;font-size:14px}
+.account-settings-fields{display:grid;gap:14px;max-width:520px}
+.account-settings label,.account-settings .field-label{display:block;color:#393451;font-size:13px;font-weight:600}
+.account-settings input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #e9e5f4;border-radius:8px;background:#fff;color:#1c1837;font:inherit}
+.account-settings input:focus{outline:2px solid rgba(87,34,232,.16);border-color:#8e6bef}
+.account-settings .email-value{margin:6px 0 0;color:#696782}
+.account-settings .settings-message{min-height:1.5em;margin:12px 0 0;color:#24713a;font-size:13px}
+.account-settings .settings-message.error{color:#b42318}
+.account-settings .btn{border-color:#5722e8;background:#5722e8;color:#fff}
+.account-settings .btn:hover{border-color:#4315c4;background:#4315c4}
+.account-settings .btn.ghost{border-color:#e9e5f4;background:transparent;color:#393451}
+.account-settings .btn.ghost:hover{background:#f8f6ff}
+.account-settings-card.danger{border-color:#f1d0d0}
+.account-settings-card.danger .btn{border-color:#b42318;background:#b42318;color:#fff}
+.account-settings-card.danger .btn:hover{border-color:#921b13;background:#921b13}
+@media(max-width:600px){.account-settings{padding:36px 18px 64px}.account-settings h1{font-size:30px}.account-settings-card{padding:20px}}
 
 #tb .tcl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
 #tb input[type=color]{flex-shrink:0}
@@ -538,7 +563,8 @@ select option::checkmark{display:none}
 @keyframes topWaveMorph{0%,100%{d:path("M -20 0 H 660 C 574 53 503 91 405 119 C 281 154 139 142 -20 226 Z")}50%{d:path("M -20 0 H 660 C 580 90 500 126 400 139 C 270 160 125 112 -20 190 Z")}}
 @keyframes bottomWaveMorph{0%,100%{d:path("M -20 380 C 21 297 101 263 215 225 C 392 166 562 71 780 -12 V 380 Z")}50%{d:path("M -20 380 C 42 276 122 236 228 242 C 395 252 563 45 780 9 V 380 Z")}}
 @media(prefers-reduced-motion:reduce){#home .home-wave .wave-motion,#home .home-wave .wave-shape{animation:none}}
-#home .top,#home .hm{position:relative;z-index:1}
+#home .top{position:relative;z-index:5}
+#home .hm{position:relative;z-index:1}
 #home .top{height:62px;min-height:62px;padding:10px 32px;background:rgba(255,255,255,.92);--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2;backdrop-filter:blur(14px)}
 #home .top .brand{gap:10px}
 #home #auth{gap:10px}
@@ -1151,6 +1177,35 @@ qs('h1')  qsa('p')  print(x)  cls()  undo()  redo()  help()
     <h2>Questions or legal notices</h2>
     <p>Contact <strong>[SUPPORT AND LEGAL CONTACT EMAIL]</strong> or write to <strong>[BUSINESS MAILING ADDRESS]</strong>.</p>
   </article>
+</section>
+
+<section id="accountSettings" aria-label="Account settings">
+  <header class="top"><button class="brand info-home" type="button" data-settings-home aria-label="Webelo home — return to projects" title="Return to projects"><img class="brand-logo" src="logo.svg" alt=""></button></header>
+  <main class="account-settings">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1 id="accountSettingsTitle" tabindex="-1">Account settings</h1>
+    <p class="lead">Manage your profile and account security.</p>
+    <form class="account-settings-card" id="accountSettingsForm">
+      <h2>Profile</h2>
+      <p>Update the name shown on your projects dashboard.</p>
+      <div class="account-settings-fields">
+        <label for="accountSettingsName">Display name<input id="accountSettingsName" name="displayName" autocomplete="name" maxlength="80" required></label>
+        <div><span class="field-label">Email address</span><p class="email-value" id="accountSettingsEmail"></p></div>
+      </div>
+      <button class="btn" id="saveAccountSettings" type="submit">Save profile</button>
+      <p class="settings-message" id="accountSettingsMessage" role="status" aria-live="polite"></p>
+    </form>
+    <section class="account-settings-card" aria-labelledby="accountSecurityTitle">
+      <h2 id="accountSecurityTitle">Password and security</h2>
+      <p>Send a password reset link to the email address on your account.</p>
+      <button class="btn ghost" id="accountPasswordReset" type="button">Send password reset link</button>
+    </section>
+    <section class="account-settings-card danger" aria-labelledby="accountDeleteTitle">
+      <h2 id="accountDeleteTitle">Delete account</h2>
+      <p>Permanently delete your account, projects, and associated data.</p>
+      <button class="btn" type="button" data-au="delete-start">Delete account</button>
+    </section>
+  </main>
 </section>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Choose a template">
@@ -2401,7 +2456,32 @@ dbDigitalProducts.onclick=e=>{
  }
 };
 function authUser(u){const email=u.email||'';return{name:u.user_metadata?.full_name||u.user_metadata?.name||email.split('@')[0]||'Account',email}}
-function hdrRender(){$('auth').innerHTML='<button class="dlink" data-nav="terms">Terms</button><button class="dlink" data-nav="docs">Docs</button>'+(user?`<div class="account-control"><button class="account-trigger" type="button" data-account-menu aria-label="Open account menu for ${ea(user.name)}" aria-haspopup="true" aria-controls="accountMenu" aria-expanded="false"><span class="av" aria-hidden="true">${ea(user.name.charAt(0).toUpperCase())}</span><span class="un">${ea(user.name)}</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="account-menu" id="accountMenu" hidden><div class="account-summary"><strong>${ea(user.name)}</strong><span>${ea(user.email)}</span></div><div class="account-divider"></div><button type="button" data-au="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 6l4 4-4 4m4-4H7"/></svg><span>Log out</span></button><div class="account-divider"></div><button type="button" data-au="delete-start"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button></div></div>`:'<button class="btn ghost" data-au="in">Log in</button><button class="btn" data-au="up">Sign up</button>')}
+function hdrRender(){
+ $('auth').innerHTML='<button class="dlink" data-nav="terms">Terms</button><button class="dlink" data-nav="docs">Docs</button>'+(user?`<div class="account-control"><button class="account-trigger" type="button" data-account-menu aria-label="Open account menu for ${ea(user.name)}" aria-haspopup="true" aria-controls="accountMenu" aria-expanded="false"><span class="av" aria-hidden="true">${ea(user.name.charAt(0).toUpperCase())}</span><span class="un">${ea(user.name)}</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="account-menu" id="accountMenu" hidden><div class="account-summary"><strong>${ea(user.name)}</strong><span>${ea(user.email)}</span></div><div class="account-divider"></div><button type="button" data-account-settings aria-label="Account settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.2 2.8h3.6l.5 2a6 6 0 0 1 1.3.8l1.9-.7 1.8 3.1-1.5 1.4a6 6 0 0 1 0 1.5l1.5 1.4-1.8 3.1-1.9-.7a6 6 0 0 1-1.3.8l-.5 2H8.2l-.5-2a6 6 0 0 1-1.3-.8l-1.9.7-1.8-3.1 1.5-1.4a6 6 0 0 1 0-1.5L2.7 7.9l1.8-3.1 1.9.7a6 6 0 0 1 1.3-.8l.5-2Z"/><circle cx="10" cy="10" r="2.2"/></svg><span>Settings</span></button><div class="account-divider"></div><button type="button" data-au="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 6l4 4-4 4m4-4H7"/></svg><span>Log out</span></button><div class="account-divider"></div><button type="button" data-au="delete-start"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button></div></div>`:'<button class="btn ghost" data-au="in">Log in</button><button class="btn" data-au="up">Sign up</button>')
+}
+function accountSettingsShow(on){
+ const page=$('accountSettings');
+ if(on){
+  if(!user){auOpen('in');authMessage('Sign in to manage your account settings.');return}
+  $('accountSettingsName').value=user.name||'';
+  $('accountSettingsEmail').textContent=user.email||'';
+  $('accountSettingsMessage').textContent='';
+  $('accountSettingsMessage').classList.remove('error');
+  page.classList.add('on');
+  $('home').style.display='none';
+  $('accountSettingsTitle').focus();
+ }else{
+  page.classList.remove('on');
+  $('home').style.display='';
+  renderHome();
+ }
+ scrollTo(0,0);
+}
+function accountSettingsMessage(message,error=false){
+ const status=$('accountSettingsMessage');
+ status.textContent=message;
+ status.classList.toggle('error',error);
+}
 function auOpen(m){passwordRecoveryMode=false;const up=m==='up',card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg></div><p class="auth-eyebrow">${up?'Get started':'Your workspace'}</p><h2 id="authTitle">${up?'Create your account':'Welcome back'}</h2><p class="auth-intro">${up?'Create an account to start building and manage your projects.':'Sign in to continue to your projects.'}</p><div class="auth-fields">${up?'<div class="auth-field"><label for="a1">Full name</label><input id="a1" name="name" placeholder="Your name" autocomplete="name" required></div>':''}<div class="auth-field"><label for="a2">Email address</label><input id="a2" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div><div class="auth-field"><label for="a3">Password</label><input id="a3" name="password" type="password" placeholder="${up?'At least 6 characters':'Enter your password'}" autocomplete="${up?'new-password':'current-password'}" minlength="${up?6:1}" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="go">${up?'Create account':'Sign in'}</button><p class="auth-switch">${up?'Already have an account? <a href="#" data-au="in">Sign in</a>':'<a href="#" data-au="forgot">Forgot your password?</a><br>New to Webelo? <a href="#" data-au="up">Create an account</a>'}</p><p class="auth-secure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Secure sign-in powered by Supabase</p>`;$('au').classList.add('on');$(up?'a1':'a2').focus()}
 function auForgot(){const card=$('au').firstElementChild;passwordRecoveryMode=false;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10M12 7l5 5-5 5"/></svg></div><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Reset your password</h2><p class="auth-intro">Enter your email and we’ll send a secure password-reset link.</p><div class="auth-fields"><div class="auth-field"><label for="a2">Email address</label><input id="a2" type="email" placeholder="you@example.com" autocomplete="email" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="reset-request">Send reset link</button><p class="auth-switch"><a href="#" data-au="in">Back to sign in</a></p>`;$('au').classList.add('on');$('a2').focus()}
 function auResetSent(){const card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="verify-content"><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Check your inbox</h2><p class="verify-intro">If an account exists for that address, a password-reset link is on its way. Check your inbox and spam folder.</p><button class="btn auth-submit" type="button" data-au="in">Back to sign in</button></div>`}
@@ -2415,11 +2495,11 @@ async function applyAuthSession(session){
  if(accountChanged){planStatus='unknown';planLoading=!!nextId;planError=''}
  if(accountChanged){projectAnalyticsSites=new Map();analyticsSetupError=''}
  if(currentUserId&&currentUserId!==nextId&&cur){
-  clearTimeout(saveTimer);cur=null;$('editor').classList.remove('on','view-enter','view-exit');$('db').classList.remove('on');$('home').style.display='';
+  clearTimeout(saveTimer);cur=null;$('editor').classList.remove('on','view-enter','view-exit');$('db').classList.remove('on');$('accountSettings').classList.remove('on');$('home').style.display='';
  }
  currentUserId=nextId;user=session?.user?authUser(session.user):null;BACKEND.token=session?.access_token||'';hdrRender();
  if($('au').classList.contains('on')&&session&&!passwordRecoveryMode&&!accountDeletionInProgress)$('au').classList.remove('on');
- if(!currentUserId){projectLoadId++;projects=[];projectAnalyticsSites=new Map();analyticsSetupError='';projectLoadState='ready';planStatus='unknown';planLoading=false;planError='';$('upgrade').classList.remove('on');setSaveStatus('');$('db').classList.remove('on');if(!$('docs').classList.contains('on'))$('home').style.display='';renderHome();if(projectRouteId()||dashboardRouteId())restoreProjectRoute();return}
+ if(!currentUserId){projectLoadId++;projects=[];projectAnalyticsSites=new Map();analyticsSetupError='';projectLoadState='ready';planStatus='unknown';planLoading=false;planError='';$('upgrade').classList.remove('on');setSaveStatus('');$('db').classList.remove('on');$('accountSettings').classList.remove('on');if(!$('docs').classList.contains('on'))$('home').style.display='';renderHome();if(projectRouteId()||dashboardRouteId())restoreProjectRoute();return}
  if(!accountChanged&&projectLoadState==='ready'){restoreProjectRoute();return}
  await loadProjects(currentUserId,++projectLoadId);
 }
@@ -2434,6 +2514,12 @@ document.addEventListener('click',async e=>{
  if(e.target.id==='au'){if(!accountDeletionInProgress)$('au').classList.remove('on');return}
  const menuTrigger=e.target.closest('[data-account-menu]');
  if(menuTrigger){const open=menuTrigger.getAttribute('aria-expanded')!=='true';menuTrigger.setAttribute('aria-expanded',String(open));$('accountMenu').hidden=!open;return}
+ const settingsTrigger=e.target.closest('[data-account-settings]');
+ if(settingsTrigger){
+  const menu=$('accountMenu');if(menu)menu.hidden=true;
+  $('auth').querySelector('[data-account-menu]')?.setAttribute('aria-expanded','false');
+  accountSettingsShow(true);return;
+ }
  const accountMenu=$('accountMenu');
  if(accountMenu&&!accountMenu.hidden&&!e.target.closest('.account-control')){$('accountMenu').hidden=true;$('auth').querySelector('[data-account-menu]')?.setAttribute('aria-expanded','false')}
  const t=e.target.closest('[data-au]');if(!t)return;e.preventDefault();const k=t.dataset.au;
