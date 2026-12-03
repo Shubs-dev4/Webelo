@@ -600,14 +600,14 @@ html[data-reduce-motion] *,html[data-reduce-motion] *::before,html[data-reduce-m
 #home{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;background:#fff;color:#17152d;--home-purple:#5722e8;--home-purple-dark:#32129d;--home-ink:#17152d;--home-muted:#696782;--home-line:#e9e5f4}
 #home .home-wave{position:fixed;z-index:0;pointer-events:none}
 #home .home-wave--top{top:0;left:0;width:min(42vw,620px);height:auto}
-#home .home-wave--bottom{right:0;bottom:0;width:min(50vw,760px);height:auto}
+#home .home-wave--bottom{right:0;bottom:0;width:min(42vw,620px);height:auto;transform:rotate(180deg)}
 #home .home-wave .wave-motion{transform-box:fill-box;transform-origin:center;animation:waveDrift 10s ease-in-out infinite alternate}
-#home .home-wave--top .wave-base{animation:topWaveMorph 8s ease-in-out infinite}
-#home .home-wave--bottom .wave-base{animation:bottomWaveMorph 8s ease-in-out infinite}
+#home .home-wave--top .wave-base,#home .home-wave--bottom .wave-base{animation:topWaveMorph 8s ease-in-out infinite}
 @keyframes waveDrift{from{transform:translate(-8px,4px)}to{transform:translate(8px,-5px)}}
 @keyframes topWaveMorph{0%,100%{d:path("M -20 0 H 660 C 574 53 503 91 405 119 C 281 154 139 142 -20 226 Z")}50%{d:path("M -20 0 H 660 C 580 90 500 126 400 139 C 270 160 125 112 -20 190 Z")}}
-@keyframes bottomWaveMorph{0%,100%{d:path("M -20 380 C 21 297 101 263 215 225 C 392 166 562 71 780 -12 V 380 Z")}50%{d:path("M -20 380 C 42 276 122 236 228 242 C 395 252 563 45 780 9 V 380 Z")}}
 @media(prefers-reduced-motion:reduce){#home .home-wave .wave-motion,#home .home-wave .wave-shape{animation:none}}
+#home .home-wave .wave-motion{animation-duration:10s!important;animation-iteration-count:infinite!important}
+#home .home-wave .wave-base{animation-duration:8s!important;animation-iteration-count:infinite!important}
 #home .top{position:relative;z-index:5}
 #home .hm{position:relative;z-index:1}
 #home .top{height:62px;min-height:62px;padding:10px 32px;background:rgba(255,255,255,.92);--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2;backdrop-filter:blur(14px)}
@@ -751,18 +751,14 @@ html[data-app-theme=dark] #editor{--editor-accent-soft:#302a3d;--editor-accent-l
     <path class="wave-shape wave-band-one" fill="url(#top-wave-band)" d="M-20 157C121 112 231 147 352 130C467 114 555 65 660 4V42C557 99 477 140 359 159C224 182 117 147-20 201Z"/>
    </g>
   </svg>
-  <svg class="home-wave home-wave--bottom" viewBox="0 0 760 360" aria-hidden="true" focusable="false">
+  <svg class="home-wave home-wave--bottom" viewBox="0 0 640 280" aria-hidden="true" focusable="false">
    <defs>
-    <linearGradient id="bottom-wave-fill" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#e8deff" stop-opacity=".82"/><stop offset="1" stop-color="#d6c3ff" stop-opacity=".7"/></linearGradient>
-    <linearGradient id="bottom-wave-band-one" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#dfd0ff" stop-opacity=".1"/><stop offset="1" stop-color="#bfa0ff" stop-opacity=".24"/></linearGradient>
-    <linearGradient id="bottom-wave-band-two" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#cebaff" stop-opacity=".08"/><stop offset="1" stop-color="#d8c5ff" stop-opacity=".23"/></linearGradient>
-    <linearGradient id="bottom-wave-band-three" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#e2d6ff" stop-opacity=".1"/><stop offset="1" stop-color="#c3a5ff" stop-opacity=".21"/></linearGradient>
+    <linearGradient id="bottom-wave-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b99aff" stop-opacity=".16"/><stop offset="1" stop-color="#eee8ff" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="bottom-wave-band" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5aaff" stop-opacity=".08"/><stop offset="1" stop-color="#e6dcff" stop-opacity=".25"/></linearGradient>
    </defs>
    <g class="wave-motion">
-    <path class="wave-shape wave-base" fill="url(#bottom-wave-fill)" d="M-20 380C21 297 101 263 215 225C392 166 562 71 780-12V380Z"/>
-    <path class="wave-shape wave-band-one" fill="url(#bottom-wave-band-one)" d="M-20 380C24 312 103 279 220 242C393 188 566 98 780 38V88C580 156 457 227 266 287C150 324 61 351-20 380Z"/>
-    <path class="wave-shape wave-band-two" fill="url(#bottom-wave-band-two)" d="M-20 380C66 337 150 305 270 276C453 232 584 164 780 104V78C601 211 466 281 304 324C188 354 85 376-20 380Z"/>
-    <path class="wave-shape wave-band-three" fill="url(#bottom-wave-band-three)" d="M-20 380C96 353 195 327 318 306C481 278 619 219 780 168V145C623 263 506 316 353 350C220 379 101 389-20 380Z"/>
+    <path class="wave-shape wave-base" fill="url(#bottom-wave-fill)" d="M-20 0H660C574 53 503 91 405 119C281 154 139 142-20 226Z"/>
+    <path class="wave-shape wave-band-one" fill="url(#bottom-wave-band)" d="M-20 157C121 112 231 147 352 130C467 114 555 65 660 4V42C557 99 477 140 359 159C224 182 117 147-20 201Z"/>
    </g>
   </svg>
   <header class="top"><div class="brand"><span class="brand-logo" role="img" aria-label="Webelo"><img class="brand-logo-mark" src="logo-mark.svg" alt=""><img class="brand-logo-wordmark" src="logo-wordmark.svg" alt=""></span></div><div id="auth"></div></header>
