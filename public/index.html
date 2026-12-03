@@ -515,7 +515,12 @@ select option::checkmark{display:none}
 .dg td:first-child{white-space:nowrap}
 .dg td code{white-space:pre-wrap}
 @media(max-width:560px){.dg{padding:36px 18px 80px}.dg h1{font-size:30px}.dg h2{font-size:22px}.dg td:first-child{white-space:normal}}
-@media(prefers-reduced-motion:reduce){#docs.docs-enter .top,#docs.docs-enter .dg>*{animation:none}}
+#terms{display:none;min-height:100%}
+#terms.on{display:block}
+#terms .top{border-bottom:1px solid var(--iline);background:#fff;--ibg:#fff;--ifg:#1c1837;--imut:#686481;--iline:#e7e2f2}
+#terms.terms-enter .top{animation:docs-header-in .38s cubic-bezier(.2,.75,.25,1) both}
+#terms.terms-enter .dg>*{animation:docs-content-in .48s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--terms-delay,0ms)}
+@media(prefers-reduced-motion:reduce){#docs.docs-enter .top,#docs.docs-enter .dg>*,#terms.terms-enter .top,#terms.terms-enter .dg>*{animation:none}}
 
 #tb .tcl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
 #tb input[type=color]{flex-shrink:0}
@@ -536,6 +541,7 @@ select option::checkmark{display:none}
 #home .top .brand{gap:10px}
 #home #auth{gap:10px}
 #home #auth .dlink{margin-right:5px;padding:7px 17px 7px 12px;border-right:1px solid #d9d3e8;border-radius:0;color:#625b82}
+#home #auth .dlink[data-nav=terms]{margin-right:-10px;border-right:0;padding-right:12px}
 #home #auth .dlink:hover{color:var(--home-purple)}
 #home #auth .account-trigger{padding:4px 8px;color:#27233f}
 #home #auth .av{background:#eee9ff;color:var(--home-purple)}
@@ -1071,6 +1077,34 @@ qs('h1')  qsa('p')  print(x)  cls()  undo()  redo()  help()
   </article>
 </section>
 
+<section id="terms" aria-label="Terms of Service">
+  <header class="top"><div class="brand"><img class="brand-logo" src="logo.svg" alt="Webelo"></div><div><button class="btn ghost" id="termsBack">Back to projects</button></div></header>
+  <article class="dg">
+    <h1>Terms of Service</h1>
+    <p class="dg-lead">These terms explain the rules for using Webelo, creating projects, and publishing sites through the service.</p>
+    <p><strong>Last updated: December 3, 2026</strong></p>
+    <h2>1. Using Webelo</h2>
+    <p>Webelo provides tools to create, edit, save, export, and publish websites. By using Webelo, you agree to these terms. If you use Webelo for an organization, you confirm that you are authorized to accept these terms on its behalf.</p>
+    <h2>2. Your account</h2>
+    <p>You are responsible for keeping your sign-in details secure and for activity under your account. Keep your account information accurate, and tell us promptly if you believe someone has accessed your account without permission.</p>
+    <h2>3. Your projects and content</h2>
+    <p>You retain your rights to the content and materials you add to your projects. You give Webelo permission to host, store, process, display, and publish that content as needed to provide the features you choose. You are responsible for having the rights and permissions needed for your content and for keeping copies of important materials.</p>
+    <h2>4. Publishing websites</h2>
+    <p>When you publish a project, its content may be publicly accessible. You are responsible for what you publish, including its accuracy, legality, privacy disclosures, accessibility, and compliance with rules that apply to your business. Hosting and publishing may rely on third-party providers and are subject to their availability and terms. Removing a project from Webelo may not immediately remove copies held by third parties, search engines, or visitors.</p>
+    <h2>5. Acceptable use</h2>
+    <p>You may not use Webelo to break the law, violate another person's rights, distribute malicious code, deceive or harm others, interfere with the service, or bypass security or usage limits. We may restrict or suspend access when reasonably needed to protect users, the service, or third parties.</p>
+    <h2>6. Paid features and transactions</h2>
+    <p>Any subscription price, renewal period, and cancellation terms will be shown before you purchase a paid feature. You authorize the applicable charges when you subscribe, and you can manage or cancel a subscription through the options provided. Some storefront checkout and paid-download features are not currently connected to verified payment processing; do not rely on a demo checkout to accept real customer payments.</p>
+    <h2>7. Third-party services</h2>
+    <p>Some features rely on third-party services for hosting, authentication, email, analytics, or payments. Those services may have their own terms and privacy practices. Webelo is not responsible for third-party services that it does not operate.</p>
+    <h2>8. Account closure and data</h2>
+    <p>You can request account deletion through the account controls. Deletion is permanent and removes account data and associated projects, subject to technical delays, legal requirements, and copies that may remain with third-party providers. Published sites managed by Webelo are removed when the required hosting integrations are configured and the removal succeeds.</p>
+    <h2>9. Availability and changes</h2>
+    <p>We may update, change, or discontinue features. We work to keep Webelo available but do not guarantee uninterrupted or error-free service. We may update these terms; continued use after updated terms take effect means you accept them.</p>
+    <h2>10. Disclaimers and liability</h2>
+    <p>To the extent permitted by law, Webelo is provided “as is” and “as available,” without warranties that the service will meet every need or remain continuously available. To the extent permitted by law, Webelo is not liable for indirect, incidental, special, consequential, or punitive damages arising from your use of the service.</p>
+  </article>
+</section>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Choose a template">
   <div class="card">
@@ -2320,7 +2354,7 @@ dbDigitalProducts.onclick=e=>{
  }
 };
 function authUser(u){const email=u.email||'';return{name:u.user_metadata?.full_name||u.user_metadata?.name||email.split('@')[0]||'Account',email}}
-function hdrRender(){$('auth').innerHTML='<button class="dlink" data-nav="docs">Docs</button>'+(user?`<div class="account-control"><button class="account-trigger" type="button" data-account-menu aria-label="Open account menu for ${ea(user.name)}" aria-haspopup="true" aria-controls="accountMenu" aria-expanded="false"><span class="av" aria-hidden="true">${ea(user.name.charAt(0).toUpperCase())}</span><span class="un">${ea(user.name)}</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="account-menu" id="accountMenu" hidden><div class="account-summary"><strong>${ea(user.name)}</strong><span>${ea(user.email)}</span></div><div class="account-divider"></div><button type="button" data-au="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 6l4 4-4 4m4-4H7"/></svg><span>Log out</span></button><div class="account-divider"></div><button type="button" data-au="delete-start"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button></div></div>`:'<button class="btn ghost" data-au="in">Log in</button><button class="btn" data-au="up">Sign up</button>')}
+function hdrRender(){$('auth').innerHTML='<button class="dlink" data-nav="terms">Terms</button><button class="dlink" data-nav="docs">Docs</button>'+(user?`<div class="account-control"><button class="account-trigger" type="button" data-account-menu aria-label="Open account menu for ${ea(user.name)}" aria-haspopup="true" aria-controls="accountMenu" aria-expanded="false"><span class="av" aria-hidden="true">${ea(user.name.charAt(0).toUpperCase())}</span><span class="un">${ea(user.name)}</span><svg class="account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="account-menu" id="accountMenu" hidden><div class="account-summary"><strong>${ea(user.name)}</strong><span>${ea(user.email)}</span></div><div class="account-divider"></div><button type="button" data-au="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 6l4 4-4 4m4-4H7"/></svg><span>Log out</span></button><div class="account-divider"></div><button type="button" data-au="delete-start"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2m3 0-.8 10H5.8L5 6m3 3v4m4-4v4"/></svg><span>Delete account</span></button></div></div>`:'<button class="btn ghost" data-au="in">Log in</button><button class="btn" data-au="up">Sign up</button>')}
 function auOpen(m){passwordRecoveryMode=false;const up=m==='up',card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg></div><p class="auth-eyebrow">${up?'Get started':'Your workspace'}</p><h2 id="authTitle">${up?'Create your account':'Welcome back'}</h2><p class="auth-intro">${up?'Create an account to start building and manage your projects.':'Sign in to continue to your projects.'}</p><div class="auth-fields">${up?'<div class="auth-field"><label for="a1">Full name</label><input id="a1" name="name" placeholder="Your name" autocomplete="name" required></div>':''}<div class="auth-field"><label for="a2">Email address</label><input id="a2" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div><div class="auth-field"><label for="a3">Password</label><input id="a3" name="password" type="password" placeholder="${up?'At least 6 characters':'Enter your password'}" autocomplete="${up?'new-password':'current-password'}" minlength="${up?6:1}" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="go">${up?'Create account':'Sign in'}</button><p class="auth-switch">${up?'Already have an account? <a href="#" data-au="in">Sign in</a>':'<a href="#" data-au="forgot">Forgot your password?</a><br>New to Webelo? <a href="#" data-au="up">Create an account</a>'}</p><p class="auth-secure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Secure sign-in powered by Supabase</p>`;$('au').classList.add('on');$(up?'a1':'a2').focus()}
 function auForgot(){const card=$('au').firstElementChild;passwordRecoveryMode=false;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10M12 7l5 5-5 5"/></svg></div><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Reset your password</h2><p class="auth-intro">Enter your email and we’ll send a secure password-reset link.</p><div class="auth-fields"><div class="auth-field"><label for="a2">Email address</label><input id="a2" type="email" placeholder="you@example.com" autocomplete="email" required></div></div><p class="auth-message" id="ae" role="status" aria-live="polite"></p><button class="btn auth-submit" type="button" data-au="reset-request">Send reset link</button><p class="auth-switch"><a href="#" data-au="in">Back to sign in</a></p>`;$('au').classList.add('on');$('a2').focus()}
 function auResetSent(){const card=$('au').firstElementChild;card.innerHTML=`<button class="auth-close" type="button" data-au="x" aria-label="Close dialog">×</button><div class="verify-content"><p class="auth-eyebrow">Account recovery</p><h2 id="authTitle">Check your inbox</h2><p class="verify-intro">If an account exists for that address, a password-reset link is on its way. Check your inbox and spam folder.</p><button class="btn auth-submit" type="button" data-au="in">Back to sign in</button></div>`}
@@ -2593,26 +2627,28 @@ addEventListener('keydown',e=>{const a=document.activeElement;
 
 
 /* ---------- Docs page ---------- */
-function docsShow(on){
+function infoPageShow(id,on){
  if(on&&$('editor').classList.contains('on'))return;
- const docs=$('docs'),home=$('home');
+ const page=$(id),other=$(id==='docs'?'terms':'docs'),home=$('home'),enter=`${id}-enter`;
  if(!on){
-  docs.classList.remove('on','docs-enter');
+  page.classList.remove('on',enter);
   home.style.display='';
-  if(location.hash==='#docs')history.replaceState(null,'',location.pathname+location.search);
+  if(location.hash===`#${id}`)history.replaceState(null,'',location.pathname+location.search);
   return;
  }
- docs.querySelectorAll('.dg>*').forEach((item,index)=>item.style.setProperty('--docs-delay',`${Math.min(index*35,420)}ms`));
- docs.classList.remove('docs-enter');
- docs.classList.add('on');
+ other.classList.remove('on',`${other.id}-enter`);
+ page.querySelectorAll('.dg>*').forEach((item,index)=>item.style.setProperty(`--${id}-delay`,`${Math.min(index*35,420)}ms`));
+ page.classList.remove(enter);
+ page.classList.add('on');
  home.style.display='none';
- void docs.offsetWidth;
- docs.classList.add('docs-enter');
+ void page.offsetWidth;
+ page.classList.add(enter);
  scrollTo(0,0);
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-nav="docs"]')){docsShow(true);try{history.replaceState(null,'','#docs')}catch(x){}}});
-$('docsBack').onclick=()=>docsShow(false);
-if(location.hash==='#docs')docsShow(true);
+document.addEventListener('click',e=>{const link=e.target.closest('[data-nav="docs"],[data-nav="terms"]');if(!link)return;const id=link.dataset.nav;infoPageShow(id,true);try{history.replaceState(null,'',`#${id}`)}catch(x){}});
+$('docsBack').onclick=()=>infoPageShow('docs',false);
+$('termsBack').onclick=()=>infoPageShow('terms',false);
+if(location.hash==='#terms')infoPageShow('terms',true);else if(location.hash==='#docs')infoPageShow('docs',true);
 
 /* ---------- Download site (ZIP export) ---------- */
 const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
