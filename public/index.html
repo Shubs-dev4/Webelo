@@ -758,9 +758,11 @@ html[data-app-theme=dark] #editor{--editor-accent-soft:#302a3d;--editor-accent-l
   <svg class="home-wave home-wave--bottom" viewBox="0 0 640 280" aria-hidden="true" focusable="false">
    <defs>
     <linearGradient id="bottom-wave-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b99aff" stop-opacity=".16"/><stop offset="1" stop-color="#eee8ff" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="bottom-wave-band" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5aaff" stop-opacity=".08"/><stop offset="1" stop-color="#e6dcff" stop-opacity=".25"/></linearGradient>
    </defs>
    <g class="wave-motion">
     <path class="wave-shape wave-base" fill="url(#bottom-wave-fill)" d="M-20 0H660C574 53 503 91 405 119C281 154 139 142-20 226Z"/>
+    <path class="wave-shape wave-band-one" fill="url(#bottom-wave-band)" transform="translate(0 -12)" d="M-20 157C121 112 231 147 352 130C467 114 555 65 660 0V42C557 99 477 140 359 159C224 182 117 147-20 201Z"/>
    </g>
   </svg>
   <header class="top"><div class="brand"><span class="brand-logo" role="img" aria-label="Webelo"><img class="brand-logo-mark" src="logo-mark.svg" alt=""><img class="brand-logo-wordmark" src="logo-wordmark.svg" alt=""></span></div><div id="auth"></div></header>
