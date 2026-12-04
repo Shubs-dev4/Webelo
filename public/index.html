@@ -602,7 +602,7 @@ body:has(#home:not([style*="display: none"])){background:#fff}
 html[data-app-theme=dark] body:has(#home:not([style*="display: none"])){background:#15131c}
 #home .home-wave{position:fixed;z-index:0;pointer-events:none;overflow:visible}
 #home .home-wave--top{top:0;left:0;width:min(42vw,620px);height:auto}
-#home .home-wave--bottom{position:absolute;right:0;bottom:0;width:min(42vw,620px);height:auto;transform:scaleY(-1)}
+#home .home-wave--bottom{position:absolute;right:0;bottom:0;width:min(42vw,620px);height:auto;transform:rotate(180deg)}
 #home .home-wave .wave-motion{transform-box:fill-box;transform-origin:center;animation:waveDrift 10s ease-in-out infinite alternate}
 #home .home-wave--bottom .wave-motion{animation-name:waveDriftHorizontal}
 #home .home-wave--top .wave-base,#home .home-wave--bottom .wave-base{animation:topWaveMorph 8s ease-in-out infinite}
