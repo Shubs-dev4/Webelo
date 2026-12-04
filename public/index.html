@@ -659,7 +659,8 @@ html[data-app-theme=dark] body:has(#home:not([style*="display: none"])){backgrou
 #home .pj-act [data-pa=more]{flex:1}
 #home .pj-act .chip:hover{border-color:#d8cdf4;background:#f8f5ff;color:var(--home-purple)}
 #home #projectNotice{padding-left:48px;border-color:#eee9f8;background:rgba(255,255,255,.96);color:#393451;box-shadow:0 10px 30px rgba(33,22,78,.11)}
-#home #projectNotice:before{position:absolute;left:14px;top:14px;display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:linear-gradient(145deg,#7c39f0,#4c18c7);color:#fff;font-size:16px;font-weight:700;content:"ϟ"}
+#home #projectNotice:before{position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#7c39f0,#4c18c7);content:""}
+#home #projectNotice:after{position:absolute;left:21px;top:19px;display:block;width:10px;height:14px;background:#fff;clip-path:polygon(58% 0,14% 54%,44% 54%,32% 100%,88% 40%,58% 40%);content:""}
 #home #projectNotice .chip{border-color:var(--home-purple);background:var(--home-purple);color:#fff}
 #home #projectNotice .chip:hover{background:#4315c4}
 @media(max-width:720px){#home .top,#docs .top,#terms .top{padding:10px 18px}#home .hm{padding:28px 18px 56px}#home .home-intro{margin-bottom:24px;padding-top:4px}#home .steps{grid-template-columns:1fr}#home .grid{grid-template-columns:minmax(0,380px)}#home .new{aspect-ratio:1.5}}
