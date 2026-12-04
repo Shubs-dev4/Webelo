@@ -347,6 +347,15 @@ html[data-app-theme=dark] .account-menu button[data-au="out"]:hover,html[data-ap
 #upgrade .upgrade-benefits li:before{content:"✓";margin-right:9px;color:var(--fg);font-weight:700}
 #upgrade .upgrade-submit{width:100%;min-height:46px}
 #upgrade .upgrade-message{min-height:22px;margin:12px 0!important;color:#b42318;font-size:13px}
+#db,#upgrade{--brand-primary:#5722e8;--brand-primary-hover:#4315c4}
+#db .db-nav button.on{background:var(--brand-primary);color:#fff;box-shadow:0 1px 3px rgba(87,34,232,.24)}
+#db .db-nav button.on:hover{background:var(--brand-primary-hover);color:#fff}
+#db .db-analytics .chip.on{border-color:var(--brand-primary);background:var(--brand-primary);color:#fff}
+#db .db-analytics .chip.on:hover{border-color:var(--brand-primary-hover);background:var(--brand-primary-hover);color:#fff}
+#db .rw i u,#db .bars u{background:var(--brand-primary)}
+#upgrade .upgrade-benefits li:before{color:var(--brand-primary)}
+#upgrade button[data-billing-action="checkout"]{border-color:var(--brand-primary);background:var(--brand-primary);color:#fff}
+#upgrade button[data-billing-action="checkout"]:hover{border-color:var(--brand-primary-hover);background:var(--brand-primary-hover)}
 #upgrade .upgrade-message.success{color:#24713a}
 #upgrade [hidden]{display:none}
 #upgrade.on .upgrade-card{animation:auth-enter .22s ease-out}
